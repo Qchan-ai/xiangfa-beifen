@@ -1,0 +1,20 @@
+{
+  "modified": [
+    "README.md",
+    "VERIFICATION.md",
+    "pyproject.toml",
+    "src/dihong/__init__.py"
+  ],
+  "added": [
+    "PHASE3_NATIVE.md",
+    "src/dihong/native/__init__.py",
+    "src/dihong/native/demo.py",
+    "src/dihong/native/engine.py",
+    "src/dihong/native/library.py",
+    "src/dihong/native/specs.py",
+    "tests/test_native.py",
+    "tests/verify_native_artifact.py"
+  ],
+  "deleted": [],
+  "unchanged_count": 17
+}

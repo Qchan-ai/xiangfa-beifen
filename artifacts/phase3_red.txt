@@ -1,0 +1,21 @@
+test_native (unittest.loader._FailedTest.test_native) ... ERROR
+
+======================================================================
+ERROR: test_native (unittest.loader._FailedTest.test_native)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_native
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\DoubaoWork\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\unittest\loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "C:\Users\Administrator\AppData\Local\DoubaoWork\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\python\Lib\unittest\loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "E:\DoubaoWork\projects\dihong\tests\test_native.py", line 10, in <module>
+    from dihong.native.engine import NativeMoeEngine, ffn_displacement, mean_axes
+ModuleNotFoundError: No module named 'dihong.native'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

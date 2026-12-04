@@ -1,0 +1,18 @@
+{
+  "schema": "dihong.core-release.v1",
+  "version": "0.4.0",
+  "source_files_parsed": 30,
+  "numpy_imports": [],
+  "changes": {
+    "added": 10,
+    "modified": 4,
+    "unchanged": 26,
+    "deleted": 0
+  },
+  "required_results": {
+    "core_tests": "artifacts/core_final_tests.txt",
+    "full_regression": "artifacts/core_full_regression.txt",
+    "demo": "artifacts/core_demo/result.json",
+    "independent_verification": "artifacts/core_demo/verification.json"
+  }
+}

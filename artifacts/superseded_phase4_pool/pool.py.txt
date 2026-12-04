@@ -1,0 +1,445 @@
+"""Native shared knowledge pool; pure entries and runtime state are separate."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Iterable
+
+from dihong.native.library import KnowledgeLibrary
+from dihong.native.specs import ContractError, KnowledgeAddress, KnowledgeEntry
+
+DEFAULT_CLAIM_PARAMETERS = 4_000_000
+
+
+class PoolError(RuntimeError):
+    pass
+
+
+class CapacityError(PoolError):
+    pass
+
+
+class ClaimQuotaExceeded(PoolError):
+    pass
+
+
+class EventMemory:
+    def __init__(self) -> None:
+        self.events: list[dict[str, Any]] = []
+
+    def emit(self, event_type: str, at: float, **payload: Any) -> None:
+        self.events.append(
+            {
+                "sequence": len(self.events) + 1,
+                "event_type": event_type,
+                "at": float(at),
+                "payload": payload,
+            }
+        )
+
+
+@dataclass
+class _ActiveKnowledge:
+    entry: KnowledgeEntry
+    loaded_at: float
+    last_used_at: float
+    idle_since: float | None = None
+    ever_used: bool = False
+    use_count: int = 0
+    leases: int = 0
+    claims: set[tuple[str, str]] = field(default_factory=set)
+    pins: dict[str, float] = field(default_factory=dict)
+
+    @property
+    def parameter_count(self) -> int:
+        return self.entry.parameters.parameter_count
+
+
+class NativeLeaseGroup:
+    def __init__(
+        self,
+        pool: "NativeKnowledgePool",
+        meeting_id: str,
+        expert_name: str,
+        entries: tuple[KnowledgeEntry, ...],
+        now: float,
+    ) -> None:
+        self.pool = pool
+        self.meeting_id = meeting_id
+        self.expert_name = expert_name
+        self.entries = entries
+        self.now = float(now)
+        self._entered = False
+
+    def __enter__(self) -> tuple[KnowledgeEntry, ...]:
+        self.pool.claim_many(self.meeting_id, self.expert_name, self.entries, self.now)
+        for entry in self.entries:
+            record = self.pool._active[entry.address]
+            record.leases += 1
+            key = (self.meeting_id, self.expert_name, entry.address)
+            self.pool._leases[key] = self.pool._leases.get(key, 0) + 1
+            record.idle_since = None
+        self._entered = True
+        self.pool.events.emit(
+            "leases_acquired",
+            self.now,
+            meeting_id=self.meeting_id,
+            expert_name=self.expert_name,
+            addresses=[entry.address.key for entry in self.entries],
+        )
+        return self.entries
+
+    def __exit__(self, exc_type: Any, exc: Any, traceback: Any) -> None:
+        if not self._entered:
+            return
+        for entry in self.entries:
+            key = (self.meeting_id, self.expert_name, entry.address)
+            count = self.pool._leases.get(key, 0)
+            if count <= 0:
+                raise PoolError("native lease accounting lost an active lease")
+            record = self.pool._active[entry.address]
+            record.leases -= 1
+            if count == 1:
+                self.pool._leases.pop(key)
+            else:
+                self.pool._leases[key] = count - 1
+        self._entered = False
+        self.pool.events.emit(
+            "leases_released",
+            self.now,
+            meeting_id=self.meeting_id,
+            expert_name=self.expert_name,
+            addresses=[entry.address.key for entry in self.entries],
+        )
+
+
+class NativeKnowledgePool:
+    """One shared object per knowledge address, with meeting-scoped claims."""
+
+    def __init__(
+        self,
+        library: KnowledgeLibrary,
+        capacity_parameters: int | None,
+        per_expert_claim_parameters: int = DEFAULT_CLAIM_PARAMETERS,
+        idle_ttl: float = 7.0,
+        protection_window: float = 7.0,
+        events: EventMemory | None = None,
+    ) -> None:
+        if capacity_parameters is not None and capacity_parameters <= 0:
+            raise ContractError("shared-pool capacity must be positive or unlimited")
+        if per_expert_claim_parameters <= 0 or idle_ttl < 0 or protection_window < 0:
+            raise ContractError("claim quota must be positive and time windows non-negative")
+        self.library = library
+        self.capacity_parameters = capacity_parameters
+        self.per_expert_claim_parameters = per_expert_claim_parameters
+        self.idle_ttl = float(idle_ttl)
+        self.protection_window = float(protection_window)
+        self.events = events or EventMemory()
+        self._active: dict[KnowledgeAddress, _ActiveKnowledge] = {}
+        self._claims: dict[tuple[str, str], set[KnowledgeAddress]] = {}
+        self._leases: dict[tuple[str, str, KnowledgeAddress], int] = {}
+        self.load_count = 0
+        self.hit_count = 0
+        self.eviction_count = 0
+
+    @staticmethod
+    def _participant(meeting_id: str, expert_name: str) -> tuple[str, str]:
+        if not meeting_id or not expert_name:
+            raise PoolError("meeting and expert identities are required")
+        return meeting_id, expert_name
+
+    def _deduplicate(
+        self, entries: Iterable[KnowledgeEntry]
+    ) -> tuple[KnowledgeEntry, ...]:
+        unique: dict[KnowledgeAddress, KnowledgeEntry] = {}
+        for entry in entries:
+            truth = self.library.entry(entry.address)
+            if truth is not entry:
+                raise PoolError(f"knowledge object is not the current library entry: {entry.address.key}")
+            active = self._active.get(entry.address)
+            if active is not None and active.entry is not truth:
+                raise PoolError(f"active knowledge is stale after replacement: {entry.address.key}")
+            unique[entry.address] = entry
+        return tuple(unique[address] for address in sorted(unique))
+
+    @property
+    def active_parameters(self) -> int:
+        return sum(record.parameter_count for record in self._active.values())
+
+    def claimed_parameters(self, meeting_id: str, expert_name: str) -> int:
+        participant = self._participant(meeting_id, expert_name)
+        return sum(
+            self.library.entry(address).parameters.parameter_count
+            for address in self._claims.get(participant, set())
+        )
+
+    def _plan_evictions(
+        self, entries: tuple[KnowledgeEntry, ...], now: float
+    ) -> list[KnowledgeAddress]:
+        if self.capacity_parameters is None:
+            return []
+        incoming = [entry for entry in entries if entry.address not in self._active]
+        incoming_count = sum(entry.parameters.parameter_count for entry in incoming)
+        excess = self.active_parameters + incoming_count - self.capacity_parameters
+        if excess <= 0:
+            return []
+        targets = {entry.address for entry in entries}
+        candidates: list[_ActiveKnowledge] = []
+        for record in self._active.values():
+            if record.entry.address in targets or record.leases:
+                continue
+            live_pins = [expiry for expiry in record.pins.values() if now < expiry]
+            if live_pins:
+                continue
+            newest_activity = max(record.loaded_at, record.last_used_at)
+            if now - newest_activity < self.protection_window:
+                continue
+            candidates.append(record)
+        candidates.sort(
+            key=lambda record: (
+                record.ever_used,
+                record.last_used_at if record.ever_used else record.loaded_at,
+                record.entry.address.key,
+            )
+        )
+        planned: list[KnowledgeAddress] = []
+        freed = 0
+        for record in candidates:
+            planned.append(record.entry.address)
+            freed += record.parameter_count
+            if freed >= excess:
+                return planned
+        raise CapacityError("insufficient reclaimable knowledge; no pool state was changed")
+
+    def claim_many(
+        self,
+        meeting_id: str,
+        expert_name: str,
+        entries: Iterable[KnowledgeEntry],
+        now: float,
+    ) -> tuple[KnowledgeEntry, ...]:
+        participant = self._participant(meeting_id, expert_name)
+        unique = self._deduplicate(entries)
+        now = float(now)
+        existing = self._claims.get(participant, set())
+        new_claims = [entry for entry in unique if entry.address not in existing]
+        projected = self.claimed_parameters(*participant) + sum(
+            entry.parameters.parameter_count for entry in new_claims
+        )
+        if projected > self.per_expert_claim_parameters:
+            raise ClaimQuotaExceeded("per-meeting expert claim quota would be exceeded")
+        planned = self._plan_evictions(unique, now)
+        for address in planned:
+            self._evict(address, now, "capacity")
+
+        for entry in unique:
+            record = self._active.get(entry.address)
+            if record is None:
+                record = _ActiveKnowledge(entry, loaded_at=now, last_used_at=now)
+                self._active[entry.address] = record
+                self.load_count += 1
+                self.events.emit("knowledge_loaded", now, address=entry.address.key)
+            else:
+                self.hit_count += 1
+                self.events.emit("knowledge_hit", now, address=entry.address.key)
+            if participant not in record.claims:
+                record.claims.add(participant)
+                self._claims.setdefault(participant, set()).add(entry.address)
+                self.events.emit(
+                    "knowledge_claimed",
+                    now,
+                    meeting_id=meeting_id,
+                    expert_name=expert_name,
+                    address=entry.address.key,
+                )
+            record.idle_since = None
+        return unique
+
+    def lease_many(
+        self,
+        meeting_id: str,
+        expert_name: str,
+        entries: Iterable[KnowledgeEntry],
+        now: float,
+    ) -> NativeLeaseGroup:
+        unique = self._deduplicate(entries)
+        return NativeLeaseGroup(self, meeting_id, expert_name, unique, now)
+
+    def mark_used(
+        self,
+        meeting_id: str,
+        expert_name: str,
+        address: KnowledgeAddress,
+        now: float,
+    ) -> None:
+        participant = self._participant(meeting_id, expert_name)
+        if self._leases.get((participant[0], participant[1], address), 0) <= 0:
+            raise PoolError("knowledge can only be marked used under an active lease")
+        record = self._active[address]
+        record.ever_used = True
+        record.use_count += 1
+        record.last_used_at = float(now)
+        record.idle_since = None
+        self.events.emit(
+            "knowledge_used",
+            float(now),
+            meeting_id=meeting_id,
+            expert_name=expert_name,
+            address=address.key,
+            global_use_count=record.use_count,
+        )
+
+    def _assert_releasable(self, meeting_id: str, expert_name: str) -> None:
+        if any(
+            key[:2] == (meeting_id, expert_name) and count > 0
+            for key, count in self._leases.items()
+        ):
+            raise PoolError("a thinking/leased expert cannot leave or release claims")
+
+    def assert_releasable(self, meeting_id: str, expert_name: str) -> None:
+        self._assert_releasable(meeting_id, expert_name)
+
+    def release_expert(self, meeting_id: str, expert_name: str, now: float) -> None:
+        participant = self._participant(meeting_id, expert_name)
+        self._assert_releasable(*participant)
+        addresses = tuple(self._claims.get(participant, set()))
+        for address in addresses:
+            record = self._active.get(address)
+            if record is None:
+                continue
+            record.claims.discard(participant)
+            if not record.claims and record.leases == 0:
+                record.idle_since = float(now)
+            self.events.emit(
+                "knowledge_claim_released",
+                float(now),
+                meeting_id=meeting_id,
+                expert_name=expert_name,
+                address=address.key,
+            )
+        self._claims.pop(participant, None)
+
+    def release_meeting(self, meeting_id: str, now: float) -> None:
+        participants = [key for key in self._claims if key[0] == meeting_id]
+        for participant in participants:
+            self._assert_releasable(*participant)
+        for _, expert_name in participants:
+            self.release_expert(meeting_id, expert_name, now)
+
+    def pin(
+        self,
+        seat_id: str,
+        addresses: Iterable[KnowledgeAddress],
+        ttl: float,
+        now: float,
+    ) -> None:
+        if not seat_id or ttl <= 0:
+            raise ContractError("seat pins require an id and positive independent TTL")
+        unique = tuple(sorted(set(addresses)))
+        for address in unique:
+            if address not in self._active:
+                raise PoolError(f"cannot pin inactive knowledge: {address.key}")
+        for address in unique:
+            self._active[address].pins[seat_id] = float(now + ttl)
+        self.events.emit(
+            "seat_knowledge_pinned",
+            float(now),
+            seat_id=seat_id,
+            addresses=[address.key for address in unique],
+            expires_at=float(now + ttl),
+        )
+
+    def unpin(self, seat_id: str, now: float) -> None:
+        for record in self._active.values():
+            if seat_id in record.pins:
+                record.pins.pop(seat_id)
+                if not record.claims and record.leases == 0 and not record.pins:
+                    record.idle_since = float(now)
+        self.events.emit("seat_knowledge_unpinned", float(now), seat_id=seat_id)
+
+    def _evict(self, address: KnowledgeAddress, now: float, reason: str) -> None:
+        record = self._active[address]
+        for participant in tuple(record.claims):
+            claims = self._claims.get(participant)
+            if claims is not None:
+                claims.discard(address)
+                if not claims:
+                    self._claims.pop(participant, None)
+            self.events.emit(
+                "claim_invalidated",
+                now,
+                meeting_id=participant[0],
+                expert_name=participant[1],
+                address=address.key,
+            )
+        self._active.pop(address)
+        self.eviction_count += 1
+        self.events.emit(
+            "knowledge_evicted",
+            now,
+            address=address.key,
+            reason=reason,
+            ever_used=record.ever_used,
+        )
+
+    def _expire_pins(self, now: float) -> None:
+        for record in self._active.values():
+            expired = [seat for seat, expiry in record.pins.items() if now >= expiry]
+            for seat in expired:
+                expiry = record.pins.pop(seat)
+                if not record.claims and record.leases == 0 and not record.pins:
+                    record.idle_since = expiry
+                self.events.emit(
+                    "seat_pin_expired",
+                    now,
+                    seat_id=seat,
+                    address=record.entry.address.key,
+                    expired_at=expiry,
+                )
+
+    def sweep(self, now: float) -> None:
+        now = float(now)
+        self._expire_pins(now)
+        for record in tuple(self._active.values()):
+            if (
+                record.leases == 0
+                and not record.claims
+                and not record.pins
+                and record.idle_since is not None
+                and now - record.idle_since >= self.idle_ttl
+            ):
+                self._evict(record.entry.address, now, "idle_ttl")
+
+    def is_active(self, address: KnowledgeAddress) -> bool:
+        return address in self._active
+
+    def snapshot(self) -> list[dict[str, Any]]:
+        return [
+            {
+                "address": address.key,
+                "actual_parameters": record.parameter_count,
+                "loaded_at": record.loaded_at,
+                "last_used_at": record.last_used_at,
+                "idle_since": record.idle_since,
+                "ever_used": record.ever_used,
+                "global_use_count": record.use_count,
+                "leases": record.leases,
+                "claims": [f"{meeting}:{expert}" for meeting, expert in sorted(record.claims)],
+                "pins": dict(sorted(record.pins.items())),
+                "buffer_identity": id(record.entry.parameters),
+            }
+            for address, record in sorted(self._active.items())
+        ]
+
+    def stats(self) -> dict[str, Any]:
+        return {
+            "active_entries": len(self._active),
+            "active_parameters": self.active_parameters,
+            "load_count": self.load_count,
+            "hit_count": self.hit_count,
+            "eviction_count": self.eviction_count,
+            "claim_count": sum(len(addresses) for addresses in self._claims.values()),
+            "active_leases": sum(record.leases for record in self._active.values()),
+            "pin_count": sum(len(record.pins) for record in self._active.values()),
+            "event_count": len(self.events.events),
+        }

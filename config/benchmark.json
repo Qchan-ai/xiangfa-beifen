@@ -1,0 +1,38 @@
+{
+  "samples": 100,
+  "warmup": 5,
+  "bootstrap_resamples": 2000,
+  "seed": 20261203,
+  "workload_minimum_margin": 0.25,
+  "oracle": {
+    "absolute_tolerance": 1e-12,
+    "invalid_sample_budget": 0,
+    "quality_mismatch_budget": 0,
+    "required_knowledge_usage": true
+  },
+  "timing": {
+    "included": "expert execution, agenda validation, capability selection, quality gates and in-memory event logging",
+    "excluded": "runtime/expert construction, artifact persistence and terminal rendering",
+    "order": "alternating paired execution; original order retained",
+    "statistics": "median, min, max, p95 and paired percentile bootstrap 95% interval",
+    "performance_verdict": "descriptive baseline only; no optimization ACCEPT"
+  },
+  "memory": {
+    "source": "whole-process Windows working-set counters",
+    "role": "context only; not a per-meeting allocation measurement"
+  },
+  "comparisons": [
+    {
+      "experiment": "framework_overhead",
+      "baseline": "fixed_cold",
+      "candidate": "meeting_cold",
+      "axis": "fixed direct calls versus the meeting runtime; both knowledge pools start cold per sample"
+    },
+    {
+      "experiment": "knowledge_reuse",
+      "baseline": "meeting_cold",
+      "candidate": "meeting_shared",
+      "axis": "persistent active knowledge across meetings; the meeting runtime and agenda remain identical"
+    }
+  ]
+}

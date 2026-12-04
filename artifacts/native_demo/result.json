@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "prototype": "native_parameter_slice_additive_v0",
+  "composition_boundary": "additive_v0 is a replaceable executable test composition, not a formula mandated by the original library rules",
+  "input": [
+    1.0,
+    -1.0
+  ],
+  "output": [
+    1.075,
+    -0.95
+  ],
+  "selected": [
+    {
+      "level": 1,
+      "name": "L1",
+      "score": 0.0,
+      "weight": 0.125,
+      "actual_parameters": 14
+    },
+    {
+      "level": 2,
+      "name": "L2",
+      "score": 0.0,
+      "weight": 0.125,
+      "actual_parameters": 14
+    },
+    {
+      "level": 3,
+      "name": "L3",
+      "score": 0.0,
+      "weight": 0.125,
+      "actual_parameters": 14
+    },
+    {
+      "level": 4,
+      "name": "L4",
+      "score": 0.0,
+      "weight": 0.125,
+      "actual_parameters": 14
+    },
+    {
+      "level": 5,
+      "name": "L5",
+      "score": 0.0,
+      "weight": 0.125,
+      "actual_parameters": 14
+    },
+    {
+      "level": 6,
+      "name": "L6",
+      "score": 0.0,
+      "weight": 0.125,
+      "actual_parameters": 14
+    },
+    {
+      "level": 7,
+      "name": "L7A",
+      "score": 0.0,
+      "weight": 0.125,
+      "actual_parameters": 14
+    },
+    {
+      "level": 7,
+      "name": "L7B",
+      "score": 0.0,
+      "weight": 0.125,
+      "actual_parameters": 14
+    }
+  ],
+  "knowledge_usage": [
+    {
+      "expert": "L7A",
+      "address": "识/语/数学/代数/线性/仿射/偏置",
+      "actual_parameters": 2,
+      "buffer_identity": 2669098549328
+    },
+    {
+      "expert": "L7B",
+      "address": "识/语/数学/代数/线性/仿射/缩放",
+      "actual_parameters": 2,
+      "buffer_identity": 2669097549520
+    }
+  ],
+  "knowledge_graph": {
+    "识": "定义：识",
+    "识/语": "定义：识/语",
+    "识/语/数学": "定义：识/语/数学",
+    "识/语/数学/代数": "定义：识/语/数学/代数",
+    "识/语/数学/代数/线性": "定义：识/语/数学/代数/线性",
+    "识/语/数学/代数/线性/仿射": "定义：识/语/数学/代数/线性/仿射",
+    "识/语/数学/代数/线性/仿射/偏置": "仿射变换中的偏置项",
+    "识/语/数学/代数/线性/仿射/缩放": "仿射变换中的缩放项"
+  },
+  "checks": {
+    "weights_sum_to_one": true,
+    "expected_additive_v0_output": true,
+    "all_expert_slices_within_cap": true,
+    "all_knowledge_entries_within_cap": true,
+    "knowledge_changed_the_result": true
+  },
+  "not_yet_claimed": [
+    "real large-tensor execution",
+    "persistent parameter storage",
+    "gradient backpropagation",
+    "knowledge pretraining",
+    "expert posttraining",
+    "production performance or memory results"
+  ]
+}

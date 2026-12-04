@@ -1,0 +1,27 @@
+{
+  "archive": "E:\\DoubaoWork\\projects\\dihong_phase3_native.zip",
+  "entries": 70,
+  "bytes": 220775,
+  "sha256": "8ad71467e5de529c7905e65456fd15795f9c0fbab71a7db33f85d0287fb00d03",
+  "integrity": "PASS",
+  "changes": {
+    "modified": [
+      "README.md",
+      "VERIFICATION.md",
+      "pyproject.toml",
+      "src/dihong/__init__.py"
+    ],
+    "added": [
+      "PHASE3_NATIVE.md",
+      "src/dihong/native/__init__.py",
+      "src/dihong/native/demo.py",
+      "src/dihong/native/engine.py",
+      "src/dihong/native/library.py",
+      "src/dihong/native/specs.py",
+      "tests/test_native.py",
+      "tests/verify_native_artifact.py"
+    ],
+    "deleted": [],
+    "unchanged_count": 17
+  }
+}

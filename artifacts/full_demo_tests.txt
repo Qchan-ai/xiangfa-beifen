@@ -1,0 +1,6 @@
+test_unified_demo_and_independent_verification_pass (test_full_demo.FullArtifactTests.test_unified_demo_and_independent_verification_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.030s
+
+OK

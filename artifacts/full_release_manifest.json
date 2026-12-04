@@ -1,0 +1,397 @@
+{
+  "schema": "dihong.native-full-release.v1",
+  "version": "0.7.0",
+  "status": "PASS",
+  "scope": "small-shape native mechanisms; no training or full-model quality claim",
+  "current_acceptance": {
+    "current_mechanism_tests": 84,
+    "independent_artifact_checks": 16,
+    "adversarial_mutation_families": 7,
+    "training_executed": false,
+    "local_import_checks": 8,
+    "real_imported_parameters": 2176,
+    "capability_layers": 20,
+    "native_task_ready_layers": 0
+  },
+  "historical_tests_not_counted": 30,
+  "full_regression_total": 114,
+  "source_files_parsed": 59,
+  "runtime_dependencies": [],
+  "numpy_imports": [],
+  "blocked_runtime_imports": [],
+  "changes": {
+    "added": 25,
+    "modified": 12,
+    "unchanged": 35,
+    "deleted": 0
+  },
+  "current_files": [
+    {
+      "path": ".gitignore",
+      "bytes": 40,
+      "sha256": "997e59790bdb181b354598984d58f6f37d2ebbbe6020e837de6c13cc41a1dd42"
+    },
+    {
+      "path": "CORE_SHORT_MEETING.md",
+      "bytes": 4899,
+      "sha256": "bbebc36529a873cd15bd2994a5402fbb4b5dc3132af4f2845bcf578a57c4c1a3"
+    },
+    {
+      "path": "CURRENT_RULE_ALIGNMENT.md",
+      "bytes": 8977,
+      "sha256": "3542bca6da1e6ed22339824357733171c9741d6ee4df304600eaf3ad1334f60f"
+    },
+    {
+      "path": "DISCUSSION_IMPLEMENTATION_GAP.md",
+      "bytes": 24951,
+      "sha256": "2ce87ddf698f248ff33e3891bc5d45aea01587ec66a4517f9833873dbfe6c13a"
+    },
+    {
+      "path": "DYNAMIC_MANUAL.md",
+      "bytes": 5878,
+      "sha256": "b755a84d17b7d5629bb32e5168dec2c7c5dde8ca8ddea8b1ba24206c50c6684b"
+    },
+    {
+      "path": "LOCAL_MODEL_CAPABILITY_MAP.md",
+      "bytes": 7533,
+      "sha256": "e9906f2671397370dc4153f97516d681e836bde85eb717d48278470bb47218b0"
+    },
+    {
+      "path": "PHASE2_BASELINE.md",
+      "bytes": 6958,
+      "sha256": "613ca7df432fcd21e4c9da4c1d5c3de55b7bbf89634444a92a9bca3ccfe6539e"
+    },
+    {
+      "path": "PHASE3_NATIVE.md",
+      "bytes": 6185,
+      "sha256": "0d1bb4f76fe85fa1eb23d81533e3b00b8d7c83815b37e96a6b56936b171c16cf"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9374,
+      "sha256": "4d0158717a18a2d7557211ef95d3c3a036e2baabaef4a427fde053c30ddde56c"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 28067,
+      "sha256": "d4890aa7b4a2b644a1f520dd2c555eb0239ad855a00d296a1295fd58acfaa7b9"
+    },
+    {
+      "path": "config/benchmark.json",
+      "bytes": 1376,
+      "sha256": "5092884dd853d23031b360958c553c7def232df42aefca74ec777545db5e51b0"
+    },
+    {
+      "path": "config/bootstrap.json",
+      "bytes": 643,
+      "sha256": "690e3980da6d852cde5d0827fb6f239d61958dee6bb2f159135130202a6f3ad5"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 344,
+      "sha256": "2ba3a7bcdd9a5163ca93af50052fda652591211146cde1ee13dc542dd4f67796"
+    },
+    {
+      "path": "scripts/import_local_parameters.py",
+      "bytes": 11557,
+      "sha256": "2060c2bc945d2d458375a702f3982055921ad93029365a781706fcde6a683757"
+    },
+    {
+      "path": "scripts/package_full_release.py",
+      "bytes": 10394,
+      "sha256": "1220c8a5784c006734942bc5e59e6a550f772b214de40c4f18afe47bd67b0305"
+    },
+    {
+      "path": "scripts/package_manual_release.py",
+      "bytes": 4694,
+      "sha256": "6b57c9cbd86475b138d223bf6e6904941697bb6f882b24757ae6eec7b5a6d9de"
+    },
+    {
+      "path": "scripts/package_release.py",
+      "bytes": 5202,
+      "sha256": "f304ffdd39ebdfaab28322997ab6d92d8c6b0307a54d33a759422691cacc602a"
+    },
+    {
+      "path": "src/dihong/__init__.py",
+      "bytes": 177,
+      "sha256": "b5fd1419e8904941597e5044e41076371046a28c3a5b728cbe3a0fc9b548131b"
+    },
+    {
+      "path": "src/dihong/__main__.py",
+      "bytes": 63,
+      "sha256": "cde309cd8a8eceda54d93af3b78b459f3e9f74d6ca8d4006bbad348f10ba3ad5"
+    },
+    {
+      "path": "src/dihong/benchmark.py",
+      "bytes": 26724,
+      "sha256": "28bfdeaa27b051c15a74cffeb281ab180f563e53f7812f7c546bce6545d07996"
+    },
+    {
+      "path": "src/dihong/contracts.py",
+      "bytes": 3550,
+      "sha256": "8a024d986c4c4367da372477d466c92aa446f9f912ffca4fa0b01b05a4a915a9"
+    },
+    {
+      "path": "src/dihong/core/__init__.py",
+      "bytes": 2754,
+      "sha256": "7c2da38cda4fb557aa4fc6a8367de2ffbb2ea2faac31b36c11bdd126f76a4bcf"
+    },
+    {
+      "path": "src/dihong/core/capabilities.py",
+      "bytes": 11330,
+      "sha256": "cffefca6c19c184d1c0a8d2767b279db54c8c8ce9dfc796a1ea97c9bae4e0ce1"
+    },
+    {
+      "path": "src/dihong/core/composition.py",
+      "bytes": 17447,
+      "sha256": "91a8a9970dd074a623619cee54162fbd91415866db9826887276abac26795371"
+    },
+    {
+      "path": "src/dihong/core/contracts.py",
+      "bytes": 8754,
+      "sha256": "3fd25cfc40204adbed4dc1aff63dd2f63bacd0ac6072494745ceb1085fecc290"
+    },
+    {
+      "path": "src/dihong/core/demo.py",
+      "bytes": 4246,
+      "sha256": "e579aedf050778877a08686c5de50f4bfe8c0a6e85ffdda921a3d97d4c91f9e7"
+    },
+    {
+      "path": "src/dihong/core/full_demo.py",
+      "bytes": 14945,
+      "sha256": "adaea5c08d5b8a3a24e2a0abc6564bc1ec3e02d2fddf2015362c108326d2c35d"
+    },
+    {
+      "path": "src/dihong/core/general_operators.py",
+      "bytes": 12368,
+      "sha256": "3839a1293d945b6cd8720050e5ba0fbfc934e025b544c84aba7b560a775667fe"
+    },
+    {
+      "path": "src/dihong/core/manual.py",
+      "bytes": 21372,
+      "sha256": "87639952a1ee2e08686cf6adda3c49e4a61352c571ba0ca3a2e59cee96558fd5"
+    },
+    {
+      "path": "src/dihong/core/manual_demo.py",
+      "bytes": 8236,
+      "sha256": "f8b028175a59ebff1251f051cf1e69ea3775db15fda97c01ef75405f717a7e14"
+    },
+    {
+      "path": "src/dihong/core/meeting.py",
+      "bytes": 16064,
+      "sha256": "16846c02a999782da4af84fbe1343c2dd2fbe3d674433064442e592286f75430"
+    },
+    {
+      "path": "src/dihong/core/model.py",
+      "bytes": 7872,
+      "sha256": "6ec24e6a6c79f5aa5dade7fb526172dc188f1806e6107d9639431612c8643a95"
+    },
+    {
+      "path": "src/dihong/core/model_primitives.py",
+      "bytes": 14263,
+      "sha256": "7df5d5a9b70c9e777c6d38fbe70342294a3224a8abb83b8ce0aa250660b7dfcf"
+    },
+    {
+      "path": "src/dihong/core/operators.py",
+      "bytes": 5048,
+      "sha256": "b85bfdad68a7dee753a888710850cb2b49d31f2150b64d3fb454aff5e047e22a"
+    },
+    {
+      "path": "src/dihong/core/persistence.py",
+      "bytes": 7550,
+      "sha256": "ee5182e53c2d4691831b21e9896e51596ac2cfbfd578781ecb8acdb6b028441c"
+    },
+    {
+      "path": "src/dihong/core/planner.py",
+      "bytes": 15664,
+      "sha256": "ee551584c00392eedbec4b584284c25d5041e6785ef06129dc4c9d55e9546a69"
+    },
+    {
+      "path": "src/dihong/core/pool.py",
+      "bytes": 12586,
+      "sha256": "33722f2bafc4dbb7bfbe8ba7ff4d63fab30750f59a9322ff96e0574cddb1d444"
+    },
+    {
+      "path": "src/dihong/core/quality.py",
+      "bytes": 4312,
+      "sha256": "62430b4a9894c03efc8ce233a4b870906025dece49126a239078b1e7da23cde6"
+    },
+    {
+      "path": "src/dihong/core/resources.py",
+      "bytes": 7158,
+      "sha256": "995d0c2d1075678d0f9493199882983b1ad54399593c31ece612e93cbd87f8f4"
+    },
+    {
+      "path": "src/dihong/core/runtime.py",
+      "bytes": 22870,
+      "sha256": "394886d45176bd475eb776090196fef33293ec6ca85935a70fa3e8ffc8f19c2a"
+    },
+    {
+      "path": "src/dihong/core/training.py",
+      "bytes": 11519,
+      "sha256": "185787ca83d5da84cf0b5d5c696cff578981343a0b1aa08da2f240c3b7543887"
+    },
+    {
+      "path": "src/dihong/core/weight_import.py",
+      "bytes": 14211,
+      "sha256": "056d2a863eae5d225316169b95982776fa3a6a1cf0a19e5193d68be672faad16"
+    },
+    {
+      "path": "src/dihong/demo.py",
+      "bytes": 4892,
+      "sha256": "aebc1b07160f00bda10a1286a4050e158459802dc3d1a1fc61346ced8f3d61ef"
+    },
+    {
+      "path": "src/dihong/experts.py",
+      "bytes": 7415,
+      "sha256": "e32cb09f18e332dced4ecc0488ebba71695fcedfa2c4877547c3b7ccd8693590"
+    },
+    {
+      "path": "src/dihong/knowledge.py",
+      "bytes": 11585,
+      "sha256": "0d77d7682b11c034c509745f08e7c8ab65ae12eb350ba7281d1239838f315f11"
+    },
+    {
+      "path": "src/dihong/meeting.py",
+      "bytes": 11426,
+      "sha256": "e50b63ae97358685489fbed7bc8b630258230f7d99193dd989100b0e8c68a736"
+    },
+    {
+      "path": "src/dihong/native/__init__.py",
+      "bytes": 772,
+      "sha256": "714fe1b1d5b1df587985aea8953f9726729c3532aa8219d6fcf8ff1d0cef7ea7"
+    },
+    {
+      "path": "src/dihong/native/demo.py",
+      "bytes": 5429,
+      "sha256": "b60fcbdab7c62da74aa54718278f90aba61f6de7f08b1e1c1f3d72ba1410194b"
+    },
+    {
+      "path": "src/dihong/native/engine.py",
+      "bytes": 7178,
+      "sha256": "0965d9e83ffb9ed8dae4150ad7ae644f27fd7af7db17e039b29b82bd45ff6dbb"
+    },
+    {
+      "path": "src/dihong/native/library.py",
+      "bytes": 4031,
+      "sha256": "b79e0d5ff5bb99c1a93972f51c4f609c412602ca75108556e37ace3bd345e842"
+    },
+    {
+      "path": "src/dihong/native/specs.py",
+      "bytes": 8226,
+      "sha256": "5c96b3aa500d5504f886aa42b75ef023c1a7184bb32f740a3ff3481338a4b534"
+    },
+    {
+      "path": "src/dihong/process.py",
+      "bytes": 2104,
+      "sha256": "dd75ad24faba3719033edf54af5a1576befc25b4bed437057733e3da045fd940"
+    },
+    {
+      "path": "src/dihong/quality.py",
+      "bytes": 3570,
+      "sha256": "d4bbcfc005ecef19ddeba80669238562f037d833c064effb7e483af4984fdf3e"
+    },
+    {
+      "path": "src/dihong/storage.py",
+      "bytes": 2352,
+      "sha256": "2597fa40c25d87caada50a381bdd8b4238e1e56bee964d2a377747e5a5341944"
+    },
+    {
+      "path": "tests/test_benchmark.py",
+      "bytes": 4392,
+      "sha256": "2c6813f4106a5290bc6617b4c271c0ea096127b5fac6ea3723508223880fd1e0"
+    },
+    {
+      "path": "tests/test_capabilities.py",
+      "bytes": 3007,
+      "sha256": "5d6869f705488b84145c81f35308c0052fda9393bb898e5ac9d40c3b5959b333"
+    },
+    {
+      "path": "tests/test_composition.py",
+      "bytes": 6284,
+      "sha256": "4af1b1123e6a92ea7a949ee83f9e9a7426baf9b7a2086914a786f7dcfd7c71a9"
+    },
+    {
+      "path": "tests/test_core.py",
+      "bytes": 13315,
+      "sha256": "fdafbd14e67df32b9eef41679cfa80067a3a8914d1406a20f557774abbd3388b"
+    },
+    {
+      "path": "tests/test_full_demo.py",
+      "bytes": 1039,
+      "sha256": "df39ea7beb4976be0f7481a504d5d35ee86959c8730ca5095701849a683a1229"
+    },
+    {
+      "path": "tests/test_manual.py",
+      "bytes": 11988,
+      "sha256": "f2d0e46825b8b5873424af2e8cb87cd7121dbd0b10cb415c3fca0afebef5f928"
+    },
+    {
+      "path": "tests/test_model.py",
+      "bytes": 8765,
+      "sha256": "d24371aaa9a23775f0330e55b06bcd55b83a83406aac43113da43838b11560f0"
+    },
+    {
+      "path": "tests/test_model_primitives.py",
+      "bytes": 4358,
+      "sha256": "c4ce74231812b4582ed8f74e45e4545b51d137540f9e9818da3e679d47551552"
+    },
+    {
+      "path": "tests/test_native.py",
+      "bytes": 11212,
+      "sha256": "f748a4c2d9760403bf41485dd33515994d537d723e1e9776df426c95384bf278"
+    },
+    {
+      "path": "tests/test_planner.py",
+      "bytes": 7894,
+      "sha256": "b6941a57729c30a31aad17321936f28af8ec4ef48782074742288b48b59f7710"
+    },
+    {
+      "path": "tests/test_pool.py",
+      "bytes": 6544,
+      "sha256": "ca19015956a9a2d3e590910c3164000e5db6b249ae235b9b960e0b4fe58f9f97"
+    },
+    {
+      "path": "tests/test_prototype.py",
+      "bytes": 10606,
+      "sha256": "d5f28e2aac6e280fdc43a668c110f2183720474984efa3d13b0dae7748bf4dbc"
+    },
+    {
+      "path": "tests/test_runtime.py",
+      "bytes": 15305,
+      "sha256": "31b3b8a873da52f49ba8e3149eeece30eff8a0f9c259689a8ab6f70a1928df2e"
+    },
+    {
+      "path": "tests/test_weight_import.py",
+      "bytes": 3936,
+      "sha256": "d5a8db4f4962b85c910f6b992d61813c734227384abe31d2b7a7deffba4920f9"
+    },
+    {
+      "path": "tests/verify_benchmark_artifacts.py",
+      "bytes": 7434,
+      "sha256": "5edb8de79b39fe70a28bfe1ea1b9c5f1c632f10b9d51274924807e9daa011759"
+    },
+    {
+      "path": "tests/verify_core_artifact.py",
+      "bytes": 4029,
+      "sha256": "87d782363233406c034af51553907487e96a60e408eebeb57c07bee45021d4df"
+    },
+    {
+      "path": "tests/verify_manual_artifact.py",
+      "bytes": 5102,
+      "sha256": "3b096648126eb9ad786499cf07bda944d501cbefcfdf3898fa4a2cf23eb1c54d"
+    },
+    {
+      "path": "tests/verify_native_artifact.py",
+      "bytes": 2728,
+      "sha256": "59411c5e851a1c8d1fc8f7910906d1fb88696d9243efd29b685195b9a67c6dcb"
+    }
+  ],
+  "required_results": {
+    "full_regression": "artifacts/full_current_tests.txt",
+    "demo": "artifacts/full_demo/result.json",
+    "independent_verification": "artifacts/full_demo/verification.json",
+    "changes": "artifacts/full_changes.json",
+    "local_import": "artifacts/local_model_import/summary.json"
+  }
+}

@@ -1,0 +1,847 @@
+{
+  "schema": "dihong.natural-row-plans.v1",
+  "soft_cap": 4000000,
+  "plans": [
+    {
+      "tensor": {
+        "name": "model.language_model.embed_tokens.weight",
+        "shape": [
+          151936,
+          2048
+        ],
+        "dtype": "BF16",
+        "data_offsets": [
+          0,
+          622329856
+        ],
+        "parameter_count": 311164928,
+        "byte_size": 622329856
+      },
+      "partition_count": 78,
+      "partitions": [
+        {
+          "start": 0,
+          "stop": 1953,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 1953,
+          "stop": 3906,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 3906,
+          "stop": 5859,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 5859,
+          "stop": 7812,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 7812,
+          "stop": 9765,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 9765,
+          "stop": 11718,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 11718,
+          "stop": 13671,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 13671,
+          "stop": 15624,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 15624,
+          "stop": 17577,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 17577,
+          "stop": 19530,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 19530,
+          "stop": 21483,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 21483,
+          "stop": 23436,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 23436,
+          "stop": 25389,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 25389,
+          "stop": 27342,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 27342,
+          "stop": 29295,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 29295,
+          "stop": 31248,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 31248,
+          "stop": 33201,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 33201,
+          "stop": 35154,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 35154,
+          "stop": 37107,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 37107,
+          "stop": 39060,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 39060,
+          "stop": 41013,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 41013,
+          "stop": 42966,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 42966,
+          "stop": 44919,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 44919,
+          "stop": 46872,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 46872,
+          "stop": 48825,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 48825,
+          "stop": 50778,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 50778,
+          "stop": 52731,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 52731,
+          "stop": 54684,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 54684,
+          "stop": 56637,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 56637,
+          "stop": 58590,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 58590,
+          "stop": 60543,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 60543,
+          "stop": 62496,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 62496,
+          "stop": 64449,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 64449,
+          "stop": 66402,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 66402,
+          "stop": 68355,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 68355,
+          "stop": 70308,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 70308,
+          "stop": 72261,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 72261,
+          "stop": 74214,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 74214,
+          "stop": 76167,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 76167,
+          "stop": 78120,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 78120,
+          "stop": 80073,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 80073,
+          "stop": 82026,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 82026,
+          "stop": 83979,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 83979,
+          "stop": 85932,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 85932,
+          "stop": 87885,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 87885,
+          "stop": 89838,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 89838,
+          "stop": 91791,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 91791,
+          "stop": 93744,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 93744,
+          "stop": 95697,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 95697,
+          "stop": 97650,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 97650,
+          "stop": 99603,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 99603,
+          "stop": 101556,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 101556,
+          "stop": 103509,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 103509,
+          "stop": 105462,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 105462,
+          "stop": 107415,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 107415,
+          "stop": 109368,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 109368,
+          "stop": 111321,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 111321,
+          "stop": 113274,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 113274,
+          "stop": 115227,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 115227,
+          "stop": 117180,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 117180,
+          "stop": 119133,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 119133,
+          "stop": 121086,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 121086,
+          "stop": 123039,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 123039,
+          "stop": 124992,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 124992,
+          "stop": 126945,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 126945,
+          "stop": 128898,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 128898,
+          "stop": 130851,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 130851,
+          "stop": 132804,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 132804,
+          "stop": 134757,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 134757,
+          "stop": 136710,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 136710,
+          "stop": 138663,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 138663,
+          "stop": 140616,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 140616,
+          "stop": 142569,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 142569,
+          "stop": 144522,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 144522,
+          "stop": 146475,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 146475,
+          "stop": 148428,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 148428,
+          "stop": 150381,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 150381,
+          "stop": 151936,
+          "shape": [
+            1555,
+            2048
+          ],
+          "parameter_count": 3184640
+        }
+      ]
+    },
+    {
+      "tensor": {
+        "name": "model.language_model.layers.0.self_attn.k_proj.weight",
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "BF16",
+        "data_offsets": [
+          697835776,
+          702030080
+        ],
+        "parameter_count": 2097152,
+        "byte_size": 4194304
+      },
+      "partition_count": 1,
+      "partitions": [
+        {
+          "start": 0,
+          "stop": 1024,
+          "shape": [
+            1024,
+            2048
+          ],
+          "parameter_count": 2097152
+        }
+      ]
+    },
+    {
+      "tensor": {
+        "name": "model.language_model.layers.0.self_attn.q_proj.weight",
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "BF16",
+        "data_offsets": [
+          710418944,
+          718807552
+        ],
+        "parameter_count": 4194304,
+        "byte_size": 8388608
+      },
+      "partition_count": 2,
+      "partitions": [
+        {
+          "start": 0,
+          "stop": 1953,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 1953,
+          "stop": 2048,
+          "shape": [
+            95,
+            2048
+          ],
+          "parameter_count": 194560
+        }
+      ]
+    },
+    {
+      "tensor": {
+        "name": "model.language_model.layers.0.mlp.gate_proj.weight",
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "BF16",
+        "data_offsets": [
+          647499776,
+          672665600
+        ],
+        "parameter_count": 12582912,
+        "byte_size": 25165824
+      },
+      "partition_count": 4,
+      "partitions": [
+        {
+          "start": 0,
+          "stop": 1953,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 1953,
+          "stop": 3906,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 3906,
+          "stop": 5859,
+          "shape": [
+            1953,
+            2048
+          ],
+          "parameter_count": 3999744
+        },
+        {
+          "start": 5859,
+          "stop": 6144,
+          "shape": [
+            285,
+            2048
+          ],
+          "parameter_count": 583680
+        }
+      ]
+    }
+  ]
+}

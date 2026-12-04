@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "zip": "E:\\DoubaoWork\\projects\\dihong_core_short_meeting.zip",
+  "entries": 106,
+  "bytes": 266379,
+  "sha256": "12a59cd1e6c6a02808aea7ca479029e200d3d14a10722bc4d7b32563adf9e63d",
+  "crc_error": null,
+  "missing_required_entries": [],
+  "source_files_parsed": 30,
+  "numpy_imports": [],
+  "changes": {
+    "added": 10,
+    "modified": 4,
+    "unchanged": 26,
+    "deleted": 0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "zip": "E:\\DoubaoWork\\projects\\dihong_native_full.zip",
+  "entries": 173,
+  "bytes": 435540,
+  "sha256": "0c3cbed823def7fe98a7b151003d1e37e1f348e14d3f41a09c047862800e260c",
+  "crc_error": null,
+  "missing_required_entries": [],
+  "source_files_parsed": 59,
+  "current_mechanism_tests": 84,
+  "historical_tests_not_counted": 30,
+  "full_regression_total": 114,
+  "artifact_checks": 16,
+  "local_import_checks": 8,
+  "real_imported_parameters": 2176,
+  "capability_layers": 20,
+  "native_task_ready_layers": 0,
+  "runtime_dependencies": [],
+  "numpy_imports": [],
+  "blocked_runtime_imports": [],
+  "training_executed": false,
+  "changes": {
+    "added": 25,
+    "modified": 12,
+    "unchanged": 35,
+    "deleted": 0
+  }
+}

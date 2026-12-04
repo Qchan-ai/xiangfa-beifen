@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "schema_and_status",
+      "passed": true
+    },
+    {
+      "check": "initial_plan_was_three_operators",
+      "passed": true
+    },
+    {
+      "check": "optimized_plan_was_two_operators_with_equal_quality",
+      "passed": true
+    },
+    {
+      "check": "wrong_plan_was_fully_evaluated_and_rejected",
+      "passed": true
+    },
+    {
+      "check": "knowledge_change_blocked_old_manual",
+      "passed": true
+    },
+    {
+      "check": "model_replan_passed_with_v2",
+      "passed": true
+    },
+    {
+      "check": "active_manual_content_and_signature",
+      "passed": true
+    },
+    {
+      "check": "final_numeric_outputs_recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_quality_and_evidence_real",
+      "passed": true
+    },
+    {
+      "check": "logical_cost_not_wall_clock",
+      "passed": true
+    },
+    {
+      "check": "adversarial_mutations_detected",
+      "passed": true
+    }
+  ]
+}

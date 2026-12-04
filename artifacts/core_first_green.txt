@@ -1,0 +1,75 @@
+test_empty_or_wrong_results_cannot_pass_quality (test_core.CoreContractTests.test_empty_or_wrong_results_cannot_pass_quality) ... FAIL
+test_invalid_agenda_and_failed_quality_do_not_deliver (test_core.CoreContractTests.test_invalid_agenda_and_failed_quality_do_not_deliver) ... ok
+test_invalidation_and_knowledge_recheck_cover_all_descendants (test_core.CoreContractTests.test_invalidation_and_knowledge_recheck_cover_all_descendants) ... ERROR
+test_knowledge_version_and_applicability_are_hard_gates (test_core.CoreContractTests.test_knowledge_version_and_applicability_are_hard_gates) ... ok
+test_neural_and_structured_operators_execute_with_different_semantics (test_core.CoreContractTests.test_neural_and_structured_operators_execute_with_different_semantics) ... FAIL
+test_public_core_demo_writes_versioned_evidence (test_core.CoreContractTests.test_public_core_demo_writes_versioned_evidence) ... ERROR
+test_short_meeting_uses_dependencies_not_declaration_order (test_core.CoreContractTests.test_short_meeting_uses_dependencies_not_declaration_order) ... ERROR
+test_single_writer_and_base_version_leave_no_partial_write (test_core.CoreContractTests.test_single_writer_and_base_version_leave_no_partial_write) ... ok
+test_structured_output_cannot_be_disguised_as_neural_delta (test_core.CoreContractTests.test_structured_output_cannot_be_disguised_as_neural_delta) ... ok
+
+======================================================================
+ERROR: test_invalidation_and_knowledge_recheck_cover_all_descendants (test_core.CoreContractTests.test_invalidation_and_knowledge_recheck_cover_all_descendants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DoubaoWork\projects\dihong\tests\test_core.py", line 200, in test_invalidation_and_knowledge_recheck_cover_all_descendants
+    result = ShortMeeting(catalog).run("recheck", nodes)
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 188, in run
+    raise ContractError(f"agenda and package dependencies differ for {node.node_id}")
+dihong.core.contracts.ContractError: agenda and package dependencies differ for conclusion
+
+======================================================================
+ERROR: test_public_core_demo_writes_versioned_evidence (test_core.CoreContractTests.test_public_core_demo_writes_versioned_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DoubaoWork\projects\dihong\tests\test_core.py", line 221, in test_public_core_demo_writes_versioned_evidence
+    summary = run_core_demo(output)
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\demo.py", line 66, in run_core_demo
+    result = ShortMeeting(catalog, agenda_card_version="core-short-v1").run("core-demo", nodes)
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 188, in run
+    raise ContractError(f"agenda and package dependencies differ for {node.node_id}")
+dihong.core.contracts.ContractError: agenda and package dependencies differ for conclusion
+
+======================================================================
+ERROR: test_short_meeting_uses_dependencies_not_declaration_order (test_core.CoreContractTests.test_short_meeting_uses_dependencies_not_declaration_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DoubaoWork\projects\dihong\tests\test_core.py", line 160, in test_short_meeting_uses_dependencies_not_declaration_order
+    result = ShortMeeting(ready_catalog()).run("short-1", nodes)
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 188, in run
+    raise ContractError(f"agenda and package dependencies differ for {node.node_id}")
+dihong.core.contracts.ContractError: agenda and package dependencies differ for conclusion
+
+======================================================================
+FAIL: test_empty_or_wrong_results_cannot_pass_quality (test_core.CoreContractTests.test_empty_or_wrong_results_cannot_pass_quality)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DoubaoWork\projects\dihong\tests\test_core.py", line 130, in test_empty_or_wrong_results_cannot_pass_quality
+    self.assertTrue(quality_passed(good))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_neural_and_structured_operators_execute_with_different_semantics (test_core.CoreContractTests.test_neural_and_structured_operators_execute_with_different_semantics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DoubaoWork\projects\dihong\tests\test_core.py", line 113, in test_neural_and_structured_operators_execute_with_different_semantics
+    self.assertEqual(delta.value, (0.5, -0.25))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1.5, -1.25) != (0.5, -0.25)
+
+First differing element 0:
+1.5
+0.5
+
+- (1.5, -1.25)
+?  ^     ^
+
++ (0.5, -0.25)
+?  ^     ^
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.006s
+
+FAILED (failures=2, errors=3)

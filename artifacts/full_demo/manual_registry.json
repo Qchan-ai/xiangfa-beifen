@@ -1,0 +1,398 @@
+{
+  "current": [
+    {
+      "manual_id": "demo-manual",
+      "version": 2
+    }
+  ],
+  "manuals": [
+    {
+      "created_by": "initial_author",
+      "final_node": "conclusion",
+      "manual_id": "demo-manual",
+      "nodes": [
+        {
+          "depends_on": [],
+          "expected": null,
+          "inputs": {
+            "domain": {
+              "$input": "domain"
+            },
+            "vector": {
+              "$input": "vector"
+            }
+          },
+          "node_id": "delta",
+          "package": {
+            "contract": {
+              "agenda_owner": "host",
+              "async_mode": "sync",
+              "base_version": 0,
+              "cap_exception": "",
+              "capacity": "buffer",
+              "cascade_invalidate": "needs_recheck",
+              "combine": "weighted_residual",
+              "compute_owner": "neural",
+              "context_ref": "",
+              "depends_on": [],
+              "depth": 1,
+              "dispatch": "call",
+              "fail": "reject",
+              "input_state": "hidden",
+              "knowledge_refs": [
+                {
+                  "applicable_to": "demo",
+                  "cap_exception": "",
+                  "knowledge_id": "affine.bias",
+                  "status": "active",
+                  "supersedes": "",
+                  "version": "v1"
+                }
+              ],
+              "online_mutable": [],
+              "operator": "affine_delta",
+              "output_kind": "delta",
+              "output_target": "hidden",
+              "package_id": "delta",
+              "position": "hidden.residual",
+              "quality_gates": [
+                "non_empty",
+                "finite_numeric",
+                "knowledge_version",
+                "task_oracle",
+                "depth_honored"
+              ],
+              "recover_ref": "",
+              "replay": true,
+              "rng": "deterministic",
+              "time": "event",
+              "valid_when": [],
+              "version": "1",
+              "weight_by": "router.demo",
+              "write_scope": "",
+              "writes": "R"
+            },
+            "parameters": {
+              "bias": [
+                0.0,
+                0.0
+              ],
+              "weights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "router_weight": 1.0
+        },
+        {
+          "depends_on": [
+            "delta"
+          ],
+          "expected": null,
+          "inputs": {
+            "domain": {
+              "$input": "domain"
+            },
+            "vector": {
+              "$from": "delta",
+              "path": "state"
+            }
+          },
+          "node_id": "noop",
+          "package": {
+            "contract": {
+              "agenda_owner": "host",
+              "async_mode": "sync",
+              "base_version": 0,
+              "cap_exception": "",
+              "capacity": "buffer",
+              "cascade_invalidate": "needs_recheck",
+              "combine": "weighted_residual",
+              "compute_owner": "neural",
+              "context_ref": "",
+              "depends_on": [
+                "delta"
+              ],
+              "depth": 1,
+              "dispatch": "call",
+              "fail": "reject",
+              "input_state": "hidden",
+              "knowledge_refs": [],
+              "online_mutable": [],
+              "operator": "affine_delta",
+              "output_kind": "delta",
+              "output_target": "hidden",
+              "package_id": "noop",
+              "position": "hidden.residual",
+              "quality_gates": [
+                "non_empty",
+                "finite_numeric",
+                "task_oracle",
+                "depth_honored"
+              ],
+              "recover_ref": "",
+              "replay": true,
+              "rng": "deterministic",
+              "time": "event",
+              "valid_when": [],
+              "version": "1",
+              "weight_by": "router.demo",
+              "write_scope": "",
+              "writes": "R"
+            },
+            "parameters": {
+              "bias": [
+                0.0,
+                0.0
+              ],
+              "weights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "router_weight": 1.0
+        },
+        {
+          "depends_on": [
+            "noop"
+          ],
+          "expected": null,
+          "inputs": {
+            "domain": {
+              "$input": "domain"
+            },
+            "score": {
+              "$from": "noop",
+              "path": "state.0"
+            }
+          },
+          "node_id": "conclusion",
+          "package": {
+            "contract": {
+              "agenda_owner": "host",
+              "async_mode": "sync",
+              "base_version": 0,
+              "cap_exception": "",
+              "capacity": "buffer",
+              "cascade_invalidate": "needs_recheck",
+              "combine": "candidate_only",
+              "compute_owner": "semantic",
+              "context_ref": "",
+              "depends_on": [
+                "noop"
+              ],
+              "depth": 1,
+              "dispatch": "call",
+              "fail": "reject",
+              "input_state": "hidden",
+              "knowledge_refs": [],
+              "online_mutable": [
+                "threshold"
+              ],
+              "operator": "threshold_conclusion",
+              "output_kind": "conclusion",
+              "output_target": "answer",
+              "package_id": "conclusion",
+              "position": "",
+              "quality_gates": [
+                "non_empty",
+                "finite_numeric",
+                "task_oracle",
+                "depth_honored"
+              ],
+              "recover_ref": "",
+              "replay": true,
+              "rng": "deterministic",
+              "time": "event",
+              "valid_when": [],
+              "version": "1",
+              "weight_by": "",
+              "write_scope": "",
+              "writes": "R"
+            },
+            "parameters": {
+              "threshold": 0.5
+            }
+          },
+          "router_weight": 1.0
+        }
+      ],
+      "parent_version": 0,
+      "reason": "initial reusable manual",
+      "reference": "demo-manual@1",
+      "signature": "5036db38651fe1f0c4cddad660961cb0aaccff3b3758daab6057b69b9f747d52",
+      "version": 1
+    },
+    {
+      "created_by": "dihong_native_planner",
+      "final_node": "conclusion",
+      "manual_id": "demo-manual",
+      "nodes": [
+        {
+          "depends_on": [],
+          "expected": null,
+          "inputs": {
+            "domain": {
+              "$input": "domain"
+            },
+            "vector": {
+              "$input": "vector"
+            }
+          },
+          "node_id": "delta",
+          "package": {
+            "contract": {
+              "agenda_owner": "host",
+              "async_mode": "sync",
+              "base_version": 0,
+              "cap_exception": "",
+              "capacity": "buffer",
+              "cascade_invalidate": "needs_recheck",
+              "combine": "weighted_residual",
+              "compute_owner": "neural",
+              "context_ref": "",
+              "depends_on": [],
+              "depth": 1,
+              "dispatch": "call",
+              "fail": "reject",
+              "input_state": "hidden",
+              "knowledge_refs": [
+                {
+                  "applicable_to": "demo",
+                  "cap_exception": "",
+                  "knowledge_id": "affine.bias",
+                  "status": "active",
+                  "supersedes": "",
+                  "version": "v1"
+                }
+              ],
+              "online_mutable": [],
+              "operator": "affine_delta",
+              "output_kind": "delta",
+              "output_target": "hidden",
+              "package_id": "delta",
+              "position": "hidden.residual",
+              "quality_gates": [
+                "non_empty",
+                "finite_numeric",
+                "knowledge_version",
+                "task_oracle",
+                "depth_honored"
+              ],
+              "recover_ref": "",
+              "replay": true,
+              "rng": "deterministic",
+              "time": "event",
+              "valid_when": [],
+              "version": "1",
+              "weight_by": "router.demo",
+              "write_scope": "",
+              "writes": "R"
+            },
+            "parameters": {
+              "bias": [
+                0.0,
+                0.0
+              ],
+              "weights": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "router_weight": 1.0
+        },
+        {
+          "depends_on": [
+            "delta"
+          ],
+          "expected": null,
+          "inputs": {
+            "domain": {
+              "$input": "domain"
+            },
+            "score": {
+              "$from": "delta",
+              "path": "state.0"
+            }
+          },
+          "node_id": "conclusion",
+          "package": {
+            "contract": {
+              "agenda_owner": "host",
+              "async_mode": "sync",
+              "base_version": 0,
+              "cap_exception": "",
+              "capacity": "buffer",
+              "cascade_invalidate": "needs_recheck",
+              "combine": "candidate_only",
+              "compute_owner": "semantic",
+              "context_ref": "",
+              "depends_on": [
+                "delta"
+              ],
+              "depth": 1,
+              "dispatch": "call",
+              "fail": "reject",
+              "input_state": "hidden",
+              "knowledge_refs": [],
+              "online_mutable": [
+                "threshold"
+              ],
+              "operator": "threshold_conclusion",
+              "output_kind": "conclusion",
+              "output_target": "answer",
+              "package_id": "conclusion",
+              "position": "",
+              "quality_gates": [
+                "non_empty",
+                "finite_numeric",
+                "task_oracle",
+                "depth_honored"
+              ],
+              "recover_ref": "",
+              "replay": true,
+              "rng": "deterministic",
+              "time": "event",
+              "valid_when": [],
+              "version": "2",
+              "weight_by": "",
+              "write_scope": "",
+              "writes": "R"
+            },
+            "parameters": {
+              "threshold": 0.5
+            }
+          },
+          "router_weight": 1.0
+        }
+      ],
+      "parent_version": 1,
+      "reason": "parameterized action remove_zero; remove noop",
+      "reference": "demo-manual@2",
+      "signature": "1e6e0e1032338ecb4290c3c42d16f8195f8dfdd773e0529d74e4ea113ea038cc",
+      "version": 2
+    }
+  ],
+  "schema": "dihong.manual-registry.v1",
+  "states": [
+    {
+      "manual_id": "demo-manual",
+      "state": "superseded",
+      "version": 1
+    },
+    {
+      "manual_id": "demo-manual",
+      "state": "active",
+      "version": 2
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "base_version": 0,
+  "writer": "delivery",
+  "updated_at": "2026-12-03T08:55:07.323700+00:00",
+  "payload": {
+    "meeting_id": "6763505662c8412381167d71958f939d",
+    "label": "high",
+    "audit_passed": true,
+    "prediction": {
+      "logits": [
+        -0.8,
+        0.5,
+        1.0
+      ],
+      "probabilities": [
+        0.09329277097467355,
+        0.342318853650335,
+        0.5643883753749915
+      ],
+      "label": "high",
+      "margin": 0.5
+    },
+    "evidence": [
+      {
+        "kind": "knowledge_parameter",
+        "slice_id": "demo_affine_classifier",
+        "version": "1",
+        "position": "classifier.affine",
+        "parameter_count": 9
+      }
+    ],
+    "knowledge_usage": [
+      {
+        "slice_id": "demo_affine_classifier",
+        "version": "1",
+        "parameter_count": 9,
+        "raw_parameter_bytes": 72,
+        "shared_object_id": 1457174800000,
+        "ablated": false,
+        "meeting_id": "6763505662c8412381167d71958f939d",
+        "expert_id": "classify"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1241 @@
+{
+  "schema": "dihong.local-capability-catalog.v1",
+  "snapshot": {
+    "layer_count": 20,
+    "fixed_layer_limit": null,
+    "operator_ready_layers": 20,
+    "native_task_ready_layers": 0,
+    "layers": [
+      {
+        "capability": "3d.generation@v1",
+        "task_family": "3d",
+        "intent": "image or text to geometry",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:hunyuan_3d_2_1@header-846af40eff0257a56b6648c5b3f266a104c6b5ed45bc7657148905d9038751cc"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "agent.planning@v1",
+        "task_family": "agent",
+        "intent": "tool plan and result explanation",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": false,
+        "donor_refs": [],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "document.structure@v1",
+        "task_family": "multimodal",
+        "intent": "document and region understanding",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:florence2_large@header-35372e92c790452a1e075bf6686188394979bb02f4d9801b01391f04bd6faa8f",
+          "local:grounding_dino@file-present",
+          "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "generation.control@v1",
+        "task_family": "generation",
+        "intent": "pose depth identity and style control",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:qwen_image_2_1@header-36fd634993e4fc133153e552652b3726d88a668300c84be95bc1822c242eb9c2"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "image.generation@v1",
+        "task_family": "generation",
+        "intent": "text to image and image editing",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:qwen_image_2_1@header-36fd634993e4fc133153e552652b3726d88a668300c84be95bc1822c242eb9c2"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "image.restoration@v1",
+        "task_family": "restoration",
+        "intent": "faithful upscale and repair",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:real_esrgan@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "language.encoding@v1",
+        "task_family": "language",
+        "intent": "text representation",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "language.generation@v1",
+        "task_family": "language",
+        "intent": "text generation and reasoning",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "multimodal.grounded_qa@v1",
+        "task_family": "multimodal",
+        "intent": "image or video question answering",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "music.generation@v1",
+        "task_family": "audio",
+        "intent": "lyrics or genre to music",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:ace_step@header-0fe5825273945e176cbb0658e0c7cce597ee3fa6ee373fa8d272024406c2129e"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "policy.value@v1",
+        "task_family": "decision",
+        "intent": "policy and value estimation",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": false,
+        "donor_refs": [],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "recommendation.ranking@v1",
+        "task_family": "ranking",
+        "intent": "candidate ranking",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": false,
+        "donor_refs": [],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "speech.recognition@v1",
+        "task_family": "speech",
+        "intent": "speech to text",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:paraformer_asr@file-present",
+          "local:whisper_small@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "speech.synthesis@v1",
+        "task_family": "speech",
+        "intent": "text and speaker to speech",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:gpt_sovits@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "video.generation@v1",
+        "task_family": "generation",
+        "intent": "text or image to video",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:wan21_t2v_1_3b@header-c3cf8765a4125d4039c70ecf08d0e6e0534cf4f507f9b2879109a1ccd1a3817e"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "vision.depth@v1",
+        "task_family": "perception",
+        "intent": "monocular depth",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:depth_anything@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "vision.detection@v1",
+        "task_family": "perception",
+        "intent": "object and keypoint detection",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:grounding_dino@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "vision.segmentation@v1",
+        "task_family": "perception",
+        "intent": "semantic and instance masks",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:sam_hq@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "vision.understanding@v1",
+        "task_family": "multimodal",
+        "intent": "image representation",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:florence2_large@header-35372e92c790452a1e075bf6686188394979bb02f4d9801b01391f04bd6faa8f",
+          "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      },
+      {
+        "capability": "world.transition@v1",
+        "task_family": "world",
+        "intent": "action conditioned state prediction",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": false,
+        "donor_refs": [],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    ]
+  },
+  "layers": [
+    {
+      "capability_id": "language.generation",
+      "task_family": "language",
+      "intent": "text generation and reasoning",
+      "input_modalities": [
+        "text"
+      ],
+      "output_object": "tokens",
+      "required_operators": [
+        "embedding",
+        "attention",
+        "rms_norm",
+        "swiglu",
+        "rope_interleaved",
+        "linear",
+        "categorical"
+      ],
+      "natural_structures": [
+        "token embeddings",
+        "attention heads",
+        "SwiGLU row blocks",
+        "LM head"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "exact_math",
+        "quality_suite"
+      ],
+      "donor_refs": [
+        "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "language.generation@v1",
+        "task_family": "language",
+        "intent": "text generation and reasoning",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "language.encoding",
+      "task_family": "language",
+      "intent": "text representation",
+      "input_modalities": [
+        "text"
+      ],
+      "output_object": "embeddings",
+      "required_operators": [
+        "embedding",
+        "attention",
+        "rms_norm",
+        "linear"
+      ],
+      "natural_structures": [
+        "token embeddings",
+        "attention heads",
+        "FFN row blocks"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "representation_alignment"
+      ],
+      "donor_refs": [
+        "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "language.encoding@v1",
+        "task_family": "language",
+        "intent": "text representation",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "vision.understanding",
+      "task_family": "multimodal",
+      "intent": "image representation",
+      "input_modalities": [
+        "image"
+      ],
+      "output_object": "visual embeddings",
+      "required_operators": [
+        "conv2d",
+        "layer_norm",
+        "attention",
+        "gelu",
+        "linear"
+      ],
+      "natural_structures": [
+        "patch projection",
+        "vision blocks",
+        "image projection"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "visual_alignment"
+      ],
+      "donor_refs": [
+        "local:florence2_large@header-35372e92c790452a1e075bf6686188394979bb02f4d9801b01391f04bd6faa8f",
+        "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "vision.understanding@v1",
+        "task_family": "multimodal",
+        "intent": "image representation",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:florence2_large@header-35372e92c790452a1e075bf6686188394979bb02f4d9801b01391f04bd6faa8f",
+          "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "multimodal.grounded_qa",
+      "task_family": "multimodal",
+      "intent": "image or video question answering",
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_object": "tokens",
+      "required_operators": [
+        "conv2d",
+        "attention",
+        "layer_norm",
+        "embedding",
+        "linear",
+        "categorical"
+      ],
+      "natural_structures": [
+        "temporal patches",
+        "cross-modal projection",
+        "language blocks"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "temporal_alignment",
+        "grounding"
+      ],
+      "donor_refs": [
+        "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "multimodal.grounded_qa@v1",
+        "task_family": "multimodal",
+        "intent": "image or video question answering",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "document.structure",
+      "task_family": "multimodal",
+      "intent": "document and region understanding",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_object": "structured document",
+      "required_operators": [
+        "conv2d",
+        "attention",
+        "linear",
+        "detection_nms"
+      ],
+      "natural_structures": [
+        "visual blocks",
+        "region heads",
+        "text decoder"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "schema_exactness",
+        "writeback_exactness"
+      ],
+      "donor_refs": [
+        "local:florence2_large@header-35372e92c790452a1e075bf6686188394979bb02f4d9801b01391f04bd6faa8f",
+        "local:grounding_dino@file-present",
+        "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "document.structure@v1",
+        "task_family": "multimodal",
+        "intent": "document and region understanding",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:florence2_large@header-35372e92c790452a1e075bf6686188394979bb02f4d9801b01391f04bd6faa8f",
+          "local:grounding_dino@file-present",
+          "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "image.generation",
+      "task_family": "generation",
+      "intent": "text to image and image editing",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_object": "image latent",
+      "required_operators": [
+        "conv2d",
+        "attention",
+        "rms_norm",
+        "diffusion_euler_step"
+      ],
+      "natural_structures": [
+        "DiT blocks",
+        "time-text conditioning",
+        "VAE"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "latent_roundtrip",
+        "image_quality"
+      ],
+      "donor_refs": [
+        "local:qwen_image_2_1@header-36fd634993e4fc133153e552652b3726d88a668300c84be95bc1822c242eb9c2"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "image.generation@v1",
+        "task_family": "generation",
+        "intent": "text to image and image editing",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:qwen_image_2_1@header-36fd634993e4fc133153e552652b3726d88a668300c84be95bc1822c242eb9c2"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "video.generation",
+      "task_family": "generation",
+      "intent": "text or image to video",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_object": "video latents",
+      "required_operators": [
+        "conv2d",
+        "attention",
+        "rms_norm",
+        "diffusion_euler_step"
+      ],
+      "natural_structures": [
+        "temporal DiT blocks",
+        "cross attention",
+        "video VAE"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "temporal_consistency",
+        "long_rollout_drift"
+      ],
+      "donor_refs": [
+        "local:wan21_t2v_1_3b@header-c3cf8765a4125d4039c70ecf08d0e6e0534cf4f507f9b2879109a1ccd1a3817e"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "video.generation@v1",
+        "task_family": "generation",
+        "intent": "text or image to video",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:wan21_t2v_1_3b@header-c3cf8765a4125d4039c70ecf08d0e6e0534cf4f507f9b2879109a1ccd1a3817e"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "speech.recognition",
+      "task_family": "speech",
+      "intent": "speech to text",
+      "input_modalities": [
+        "audio"
+      ],
+      "output_object": "tokens and timestamps",
+      "required_operators": [
+        "conv2d",
+        "attention",
+        "ctc_greedy",
+        "categorical"
+      ],
+      "natural_structures": [
+        "acoustic encoder",
+        "decoder blocks"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "word_error_rate",
+        "streaming_latency"
+      ],
+      "donor_refs": [
+        "local:paraformer_asr@file-present",
+        "local:whisper_small@file-present"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "speech.recognition@v1",
+        "task_family": "speech",
+        "intent": "speech to text",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:paraformer_asr@file-present",
+          "local:whisper_small@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "speech.synthesis",
+      "task_family": "speech",
+      "intent": "text and speaker to speech",
+      "input_modalities": [
+        "text",
+        "audio"
+      ],
+      "output_object": "waveform",
+      "required_operators": [
+        "embedding",
+        "attention",
+        "conv2d",
+        "nearest_upsample2d",
+        "categorical"
+      ],
+      "natural_structures": [
+        "semantic tokens",
+        "acoustic blocks",
+        "vocoder"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "speaker_similarity",
+        "prosody"
+      ],
+      "donor_refs": [
+        "local:gpt_sovits@file-present"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "speech.synthesis@v1",
+        "task_family": "speech",
+        "intent": "text and speaker to speech",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:gpt_sovits@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "music.generation",
+      "task_family": "audio",
+      "intent": "lyrics or genre to music",
+      "input_modalities": [
+        "text"
+      ],
+      "output_object": "audio latent",
+      "required_operators": [
+        "attention",
+        "rms_norm",
+        "diffusion_euler_step"
+      ],
+      "natural_structures": [
+        "lyric encoder",
+        "genre embedding",
+        "music DiT",
+        "audio VAE"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "rhythm",
+        "audio_quality"
+      ],
+      "donor_refs": [
+        "local:ace_step@header-0fe5825273945e176cbb0658e0c7cce597ee3fa6ee373fa8d272024406c2129e"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "music.generation@v1",
+        "task_family": "audio",
+        "intent": "lyrics or genre to music",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:ace_step@header-0fe5825273945e176cbb0658e0c7cce597ee3fa6ee373fa8d272024406c2129e"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "3d.generation",
+      "task_family": "3d",
+      "intent": "image or text to geometry",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_object": "geometry latent",
+      "required_operators": [
+        "conv2d",
+        "attention",
+        "diffusion_euler_step",
+        "linear"
+      ],
+      "natural_structures": [
+        "image conditioner",
+        "3D DiT",
+        "geometry VAE"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "geometry_validity",
+        "render_consistency"
+      ],
+      "donor_refs": [
+        "local:hunyuan_3d_2_1@header-846af40eff0257a56b6648c5b3f266a104c6b5ed45bc7657148905d9038751cc"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "3d.generation@v1",
+        "task_family": "3d",
+        "intent": "image or text to geometry",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:hunyuan_3d_2_1@header-846af40eff0257a56b6648c5b3f266a104c6b5ed45bc7657148905d9038751cc"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "vision.detection",
+      "task_family": "perception",
+      "intent": "object and keypoint detection",
+      "input_modalities": [
+        "image"
+      ],
+      "output_object": "boxes and keypoints",
+      "required_operators": [
+        "conv2d",
+        "layer_norm",
+        "attention",
+        "detection_nms"
+      ],
+      "natural_structures": [
+        "backbone blocks",
+        "detection heads"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "detection_map",
+        "coordinate_exactness"
+      ],
+      "donor_refs": [
+        "local:grounding_dino@file-present"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "vision.detection@v1",
+        "task_family": "perception",
+        "intent": "object and keypoint detection",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:grounding_dino@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "vision.segmentation",
+      "task_family": "perception",
+      "intent": "semantic and instance masks",
+      "input_modalities": [
+        "image"
+      ],
+      "output_object": "masks",
+      "required_operators": [
+        "conv2d",
+        "attention",
+        "nearest_upsample2d"
+      ],
+      "natural_structures": [
+        "image encoder",
+        "mask decoder"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "mask_iou"
+      ],
+      "donor_refs": [
+        "local:sam_hq@file-present"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "vision.segmentation@v1",
+        "task_family": "perception",
+        "intent": "semantic and instance masks",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:sam_hq@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "vision.depth",
+      "task_family": "perception",
+      "intent": "monocular depth",
+      "input_modalities": [
+        "image"
+      ],
+      "output_object": "depth map",
+      "required_operators": [
+        "conv2d",
+        "attention",
+        "linear"
+      ],
+      "natural_structures": [
+        "visual blocks",
+        "depth head"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "depth_rmse"
+      ],
+      "donor_refs": [
+        "local:depth_anything@file-present"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "vision.depth@v1",
+        "task_family": "perception",
+        "intent": "monocular depth",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:depth_anything@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "image.restoration",
+      "task_family": "restoration",
+      "intent": "faithful upscale and repair",
+      "input_modalities": [
+        "image"
+      ],
+      "output_object": "image",
+      "required_operators": [
+        "conv2d",
+        "nearest_upsample2d",
+        "gelu"
+      ],
+      "natural_structures": [
+        "restoration blocks",
+        "upsampler"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "psnr_ssim",
+        "no_generative_substitution"
+      ],
+      "donor_refs": [
+        "local:real_esrgan@file-present"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "image.restoration@v1",
+        "task_family": "restoration",
+        "intent": "faithful upscale and repair",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:real_esrgan@file-present"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "generation.control",
+      "task_family": "generation",
+      "intent": "pose depth identity and style control",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_object": "controlled latent",
+      "required_operators": [
+        "conv2d",
+        "attention",
+        "diffusion_euler_step"
+      ],
+      "natural_structures": [
+        "ControlNet branches",
+        "IP projection",
+        "base-compatible patches"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "condition_following",
+        "base_compatibility"
+      ],
+      "donor_refs": [
+        "local:qwen_image_2_1@header-36fd634993e4fc133153e552652b3726d88a668300c84be95bc1822c242eb9c2"
+      ],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "generation.control@v1",
+        "task_family": "generation",
+        "intent": "pose depth identity and style control",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": true,
+        "donor_refs": [
+          "local:qwen_image_2_1@header-36fd634993e4fc133153e552652b3726d88a668300c84be95bc1822c242eb9c2"
+        ],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "world.transition",
+      "task_family": "world",
+      "intent": "action conditioned state prediction",
+      "input_modalities": [
+        "state",
+        "action"
+      ],
+      "output_object": "next state",
+      "required_operators": [
+        "state_transition",
+        "linear"
+      ],
+      "natural_structures": [
+        "state encoder",
+        "transition blocks"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "multi_step_rollout",
+        "action_response"
+      ],
+      "donor_refs": [],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "world.transition@v1",
+        "task_family": "world",
+        "intent": "action conditioned state prediction",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": false,
+        "donor_refs": [],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "policy.value",
+      "task_family": "decision",
+      "intent": "policy and value estimation",
+      "input_modalities": [
+        "state",
+        "action"
+      ],
+      "output_object": "action distribution and value",
+      "required_operators": [
+        "state_transition",
+        "linear",
+        "categorical"
+      ],
+      "natural_structures": [
+        "policy head",
+        "value head",
+        "replay features"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "reward_safety",
+        "out_of_sample"
+      ],
+      "donor_refs": [],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "policy.value@v1",
+        "task_family": "decision",
+        "intent": "policy and value estimation",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": false,
+        "donor_refs": [],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "recommendation.ranking",
+      "task_family": "ranking",
+      "intent": "candidate ranking",
+      "input_modalities": [
+        "text",
+        "state"
+      ],
+      "output_object": "ranked candidates",
+      "required_operators": [
+        "embedding",
+        "cosine_rank",
+        "linear"
+      ],
+      "natural_structures": [
+        "query embeddings",
+        "candidate embeddings",
+        "ranking head"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "ndcg_recall",
+        "feedback_bias"
+      ],
+      "donor_refs": [],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "recommendation.ranking@v1",
+        "task_family": "ranking",
+        "intent": "candidate ranking",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": false,
+        "donor_refs": [],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    },
+    {
+      "capability_id": "agent.planning",
+      "task_family": "agent",
+      "intent": "tool plan and result explanation",
+      "input_modalities": [
+        "text",
+        "state"
+      ],
+      "output_object": "action plan",
+      "required_operators": [
+        "linear",
+        "categorical"
+      ],
+      "natural_structures": [
+        "tool schema",
+        "policy parameters",
+        "evidence references"
+      ],
+      "quality_gates": [
+        "task_oracle",
+        "tool_contract",
+        "recovery"
+      ],
+      "donor_refs": [],
+      "needs_semantic_adapter": true,
+      "needs_experience_training": true,
+      "assessment": {
+        "capability": "agent.planning@v1",
+        "task_family": "agent",
+        "intent": "tool plan and result explanation",
+        "operator_ready": true,
+        "missing_operators": [],
+        "parameter_donor_available": false,
+        "donor_refs": [],
+        "semantic_adapter_ready": false,
+        "experience_trained": false,
+        "real_task_validated": false,
+        "native_task_ready": false,
+        "scope": "small_shape_primitives"
+      }
+    }
+  ]
+}

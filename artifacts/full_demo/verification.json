@@ -1,0 +1,23 @@
+{
+  "schema": "dihong.full-native-lightweight.verification.v1",
+  "checks": {
+    "direct_math_recomputed": true,
+    "direct_and_meeting_match": true,
+    "planner_removed_only_zero_node": true,
+    "external_resume_did_not_replay_prefix": true,
+    "checkpoint_restores_live_state": true,
+    "primary_claim_and_budget_recorded": true,
+    "ownership_transfer_and_stale_rejection": true,
+    "persistent_pointer_and_signature_reloaded": true,
+    "pool_shared_one_copy": true,
+    "trace_lifetimes_respected": true,
+    "incremental_lcp_is_suffix_only": true,
+    "world_rollback_exact": true,
+    "scheduler_never_exceeded_one_slot": true,
+    "resource_measurements_are_real_and_scoped": true,
+    "gradient_did_not_mutate_parameters": true,
+    "no_external_model": true
+  },
+  "adversarial_mutations_detected": true,
+  "status": "PASS"
+}

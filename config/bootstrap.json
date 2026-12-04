@@ -1,0 +1,27 @@
+{
+  "pool": {
+    "active_budget_bytes": null,
+    "per_expert_claim_parameters": 4000000,
+    "protection_window_s": 0.0
+  },
+  "knowledge": [
+    {
+      "slice_id": "demo_affine_classifier",
+      "version": "1",
+      "dtype": "float64",
+      "shape": [3, 2],
+      "status": "active",
+      "semantics": "Toy three-class affine scorer; numeric parameters only, not a trained language model.",
+      "parameters": {
+        "weights": [
+          [-1.0, 0.0],
+          [0.5, 0.5],
+          [1.0, 1.0]
+        ],
+        "bias": [0.0, 0.0, 0.0],
+        "class_names": ["low", "mid", "high"]
+      }
+    }
+  ],
+  "minimum_margin": 0.2
+}

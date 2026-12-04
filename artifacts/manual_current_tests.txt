@@ -1,0 +1,13 @@
+test_knowledge_change_between_validation_and_promotion_is_rejected (test_manual.DynamicManualTests.test_knowledge_change_between_validation_and_promotion_is_rejected) ... ok
+test_knowledge_recheck_requires_model_to_replan (test_manual.DynamicManualTests.test_knowledge_recheck_requires_model_to_replan) ... ok
+test_manual_is_a_reusable_template_not_a_fixed_task_payload (test_manual.DynamicManualTests.test_manual_is_a_reusable_template_not_a_fixed_task_payload) ... ok
+test_native_planner_removes_noop_and_promotes_only_after_validation (test_manual.DynamicManualTests.test_native_planner_removes_noop_and_promotes_only_after_validation) ... ok
+test_online_plan_cannot_change_expert_weights (test_manual.DynamicManualTests.test_online_plan_cannot_change_expert_weights) ... ok
+test_public_dynamic_manual_demo_is_independently_verifiable (test_manual.DynamicManualTests.test_public_dynamic_manual_demo_is_independently_verifiable) ... ok
+test_rollback_creates_a_new_revalidated_version (test_manual.DynamicManualTests.test_rollback_creates_a_new_revalidated_version) ... ok
+test_wrong_or_equal_plan_cannot_promote (test_manual.DynamicManualTests.test_wrong_or_equal_plan_cannot_promote) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.040s
+
+OK

@@ -1,0 +1,184 @@
+{
+  "meeting_id": "6763505662c8412381167d71958f939d",
+  "task": "classify a numeric feature vector",
+  "final_node": "audit",
+  "order": [
+    "check",
+    "classify",
+    "audit"
+  ],
+  "dependencies": {
+    "check": [],
+    "classify": [
+      "check"
+    ],
+    "audit": [
+      "classify"
+    ]
+  },
+  "outputs": {
+    "check": {
+      "expert_id": "feature_validator",
+      "expert_version": "1",
+      "output_kind": "conclusion",
+      "value": {
+        "features": [
+          0.8,
+          0.2
+        ]
+      },
+      "evidence": [],
+      "knowledge_usage": [],
+      "depends_on": [],
+      "metrics": {
+        "feature_count": 2,
+        "effective_depth": 1
+      },
+      "status": "active",
+      "invalidation_reason": null
+    },
+    "classify": {
+      "expert_id": "shared_affine_classifier",
+      "expert_version": "1",
+      "output_kind": "conclusion",
+      "value": {
+        "logits": [
+          -0.8,
+          0.5,
+          1.0
+        ],
+        "probabilities": [
+          0.09329277097467355,
+          0.342318853650335,
+          0.5643883753749915
+        ],
+        "label": "high",
+        "margin": 0.5
+      },
+      "evidence": [
+        {
+          "kind": "knowledge_parameter",
+          "slice_id": "demo_affine_classifier",
+          "version": "1",
+          "position": "classifier.affine",
+          "parameter_count": 9
+        }
+      ],
+      "knowledge_usage": [
+        {
+          "slice_id": "demo_affine_classifier",
+          "version": "1",
+          "parameter_count": 9,
+          "raw_parameter_bytes": 72,
+          "shared_object_id": 1457174800000,
+          "ablated": false,
+          "meeting_id": "6763505662c8412381167d71958f939d",
+          "expert_id": "classify"
+        }
+      ],
+      "depends_on": [
+        "check"
+      ],
+      "metrics": {
+        "feature_count": 2,
+        "class_count": 3,
+        "effective_depth": 1
+      },
+      "status": "active",
+      "invalidation_reason": null
+    },
+    "audit": {
+      "expert_id": "prediction_auditor",
+      "expert_version": "1",
+      "output_kind": "conclusion",
+      "value": {
+        "passed": true,
+        "checked_n": 4,
+        "detail": "finite=True, margin=0.5, minimum_margin=0.2",
+        "label": "high"
+      },
+      "evidence": [
+        {
+          "kind": "domain_audit",
+          "checked_n": 4
+        }
+      ],
+      "knowledge_usage": [],
+      "depends_on": [
+        "classify"
+      ],
+      "metrics": {
+        "effective_depth": 1
+      },
+      "status": "active",
+      "invalidation_reason": null
+    }
+  },
+  "gate_reports": {
+    "check": [
+      {
+        "gate_what": "non_empty_output",
+        "checked_n": 1,
+        "passed": true,
+        "detail": "empty outputs cannot pass"
+      },
+      {
+        "gate_what": "finite_numeric_output",
+        "checked_n": 2,
+        "passed": true,
+        "detail": "all numeric leaves must be finite"
+      }
+    ],
+    "classify": [
+      {
+        "gate_what": "non_empty_output",
+        "checked_n": 1,
+        "passed": true,
+        "detail": "empty outputs cannot pass"
+      },
+      {
+        "gate_what": "finite_numeric_output",
+        "checked_n": 7,
+        "passed": true,
+        "detail": "all numeric leaves must be finite"
+      },
+      {
+        "gate_what": "knowledge_parameter_participation",
+        "checked_n": 1,
+        "passed": true,
+        "detail": "missing=0, ablated=0; parameter evidence is mandatory"
+      }
+    ],
+    "audit": [
+      {
+        "gate_what": "non_empty_output",
+        "checked_n": 1,
+        "passed": true,
+        "detail": "empty outputs cannot pass"
+      },
+      {
+        "gate_what": "finite_numeric_output",
+        "checked_n": 1,
+        "passed": true,
+        "detail": "all numeric leaves must be finite"
+      },
+      {
+        "gate_what": "domain_audit_pass",
+        "checked_n": 4,
+        "passed": true,
+        "detail": "finite=True, margin=0.5, minimum_margin=0.2"
+      }
+    ]
+  },
+  "pool_stats": {
+    "active_slices": 1,
+    "active_raw_parameter_bytes": 72,
+    "load_count": 1,
+    "hit_count": 0,
+    "eviction_count": 0,
+    "load_raw_parameter_bytes": 72,
+    "evicted_raw_parameter_bytes": 0,
+    "note": "Raw parameter accounting excludes Python, JSON, alignment, allocator and runtime overhead."
+  },
+  "duration_ms": 4.461599979549646
+}

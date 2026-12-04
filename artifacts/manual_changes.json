@@ -1,0 +1,62 @@
+{
+  "baseline": "artifacts/before_manual_manifest.json",
+  "added": [
+    "DYNAMIC_MANUAL.md",
+    "scripts/package_manual_release.py",
+    "src/dihong/core/manual.py",
+    "src/dihong/core/manual_demo.py",
+    "tests/test_manual.py",
+    "tests/verify_manual_artifact.py"
+  ],
+  "modified": [
+    "CORE_SHORT_MEETING.md",
+    "CURRENT_RULE_ALIGNMENT.md",
+    "README.md",
+    "VERIFICATION.md",
+    "src/dihong/__init__.py",
+    "src/dihong/core/__init__.py",
+    "src/dihong/core/contracts.py",
+    "src/dihong/core/meeting.py"
+  ],
+  "unchanged": [
+    ".gitignore",
+    "PHASE2_BASELINE.md",
+    "PHASE3_NATIVE.md",
+    "config/benchmark.json",
+    "config/bootstrap.json",
+    "pyproject.toml",
+    "scripts/package_release.py",
+    "src/dihong/__main__.py",
+    "src/dihong/benchmark.py",
+    "src/dihong/contracts.py",
+    "src/dihong/core/demo.py",
+    "src/dihong/core/operators.py",
+    "src/dihong/core/quality.py",
+    "src/dihong/demo.py",
+    "src/dihong/experts.py",
+    "src/dihong/knowledge.py",
+    "src/dihong/meeting.py",
+    "src/dihong/native/__init__.py",
+    "src/dihong/native/demo.py",
+    "src/dihong/native/engine.py",
+    "src/dihong/native/library.py",
+    "src/dihong/native/specs.py",
+    "src/dihong/process.py",
+    "src/dihong/quality.py",
+    "src/dihong/storage.py",
+    "tests/test_benchmark.py",
+    "tests/test_core.py",
+    "tests/test_native.py",
+    "tests/test_prototype.py",
+    "tests/verify_benchmark_artifacts.py",
+    "tests/verify_core_artifact.py",
+    "tests/verify_native_artifact.py"
+  ],
+  "deleted": [],
+  "counts": {
+    "added": 6,
+    "modified": 8,
+    "unchanged": 32,
+    "deleted": 0
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "checks": 16,
+  "verification": "PASS",
+  "output": "E:\\DoubaoWork\\projects\\dihong\\artifacts\\full_demo\\result.json",
+  "resource_samples": 4
+}

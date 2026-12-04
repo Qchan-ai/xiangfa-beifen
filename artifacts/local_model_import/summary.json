@@ -1,0 +1,21 @@
+{
+  "schema": "dihong.local-model-import-summary.v1",
+  "safetensors_donors": 6,
+  "present_only_donors": 7,
+  "imported_real_parameter_slices": 2,
+  "imported_real_parameters": 2176,
+  "capability_layers": 20,
+  "operator_ready_layers": 20,
+  "donor_backed_layers": 16,
+  "native_task_ready_layers": 0,
+  "verification": {
+    "real_parameters_reimport_equal": true,
+    "real_parameter_sources_have_payload_hashes": true,
+    "row_plans_preserve_total_rows": true,
+    "row_plans_respect_soft_cap": true,
+    "all_default_operators_are_real_executor_entries": true,
+    "all_17_primitives_execute": true,
+    "no_native_task_overclaim": true,
+    "no_external_model_or_inference": true
+  }
+}

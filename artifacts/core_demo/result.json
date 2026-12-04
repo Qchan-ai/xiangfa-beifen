@@ -1,0 +1,304 @@
+{
+  "meeting_id": "core-demo",
+  "short": 1,
+  "agenda_card_version": "core-short-v1",
+  "final_node": "conclusion",
+  "final_value": {
+    "label": "high",
+    "score": 1.5
+  },
+  "order": [
+    "delta",
+    "conclusion"
+  ],
+  "dependencies": {
+    "delta": [],
+    "conclusion": [
+      "delta"
+    ]
+  },
+  "outputs": {
+    "delta": {
+      "package_id": "delta",
+      "package_version": "1",
+      "output_kind": "delta",
+      "value": [
+        0.5,
+        -0.25
+      ],
+      "state": [
+        1.5,
+        -1.25
+      ],
+      "evidence": [
+        "evidence://affine.bias/v1/step/1"
+      ],
+      "knowledge_usage": [
+        {
+          "knowledge_id": "affine.bias",
+          "version": "v1",
+          "step": 1,
+          "evidence": "evidence://affine.bias/v1/step/1",
+          "parameters": [
+            0.5,
+            -0.25
+          ]
+        }
+      ],
+      "metrics": {
+        "depth": 1,
+        "operator": "affine_delta",
+        "combine": "weighted_residual",
+        "position": "hidden.residual",
+        "weight_by": "router.demo",
+        "router_weight": 1.0,
+        "depends_on": []
+      },
+      "status": "needs_recheck",
+      "invalidation_reason": "knowledge affine.bias changed from v1 to v2"
+    },
+    "conclusion": {
+      "package_id": "conclusion",
+      "package_version": "1",
+      "output_kind": "conclusion",
+      "value": {
+        "label": "high",
+        "score": 1.5
+      },
+      "state": null,
+      "evidence": [
+        "evidence://affine.bias/v1/step/1"
+      ],
+      "knowledge_usage": [],
+      "metrics": {
+        "depth": 1,
+        "operator": "threshold_conclusion",
+        "combine": "candidate_only",
+        "depends_on": [
+          "delta"
+        ]
+      },
+      "status": "needs_recheck",
+      "invalidation_reason": "knowledge affine.bias changed from v1 to v2"
+    }
+  },
+  "quality": {
+    "delta": [
+      {
+        "gate_what": "non_empty",
+        "checked_n": 2,
+        "passed": true,
+        "details": "result value must be non-empty"
+      },
+      {
+        "gate_what": "finite_numeric",
+        "checked_n": 4,
+        "passed": true,
+        "details": "all numeric outputs must be finite"
+      },
+      {
+        "gate_what": "knowledge_version",
+        "checked_n": 1,
+        "passed": true,
+        "details": "every declared knowledge id/version must have a real activation"
+      },
+      {
+        "gate_what": "task_oracle",
+        "checked_n": 1,
+        "passed": true,
+        "details": "independent task expectation must match"
+      },
+      {
+        "gate_what": "depth_honored",
+        "checked_n": 1,
+        "passed": true,
+        "details": "executed depth must equal contract depth"
+      }
+    ],
+    "conclusion": [
+      {
+        "gate_what": "non_empty",
+        "checked_n": 2,
+        "passed": true,
+        "details": "result value must be non-empty"
+      },
+      {
+        "gate_what": "finite_numeric",
+        "checked_n": 1,
+        "passed": true,
+        "details": "all numeric outputs must be finite"
+      },
+      {
+        "gate_what": "task_oracle",
+        "checked_n": 1,
+        "passed": true,
+        "details": "independent task expectation must match"
+      },
+      {
+        "gate_what": "depth_honored",
+        "checked_n": 1,
+        "passed": true,
+        "details": "executed depth must equal contract depth"
+      }
+    ]
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "event_type": "meeting_started",
+      "payload": {
+        "meeting_id": "core-demo",
+        "short": 1,
+        "agenda_card_version": "core-short-v1",
+        "agenda_nodes": [
+          "delta",
+          "conclusion"
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "event_type": "quality_gate",
+      "payload": {
+        "node_id": "delta",
+        "reports": [
+          {
+            "gate_what": "non_empty",
+            "checked_n": 2,
+            "passed": true,
+            "details": "result value must be non-empty"
+          },
+          {
+            "gate_what": "finite_numeric",
+            "checked_n": 4,
+            "passed": true,
+            "details": "all numeric outputs must be finite"
+          },
+          {
+            "gate_what": "knowledge_version",
+            "checked_n": 1,
+            "passed": true,
+            "details": "every declared knowledge id/version must have a real activation"
+          },
+          {
+            "gate_what": "task_oracle",
+            "checked_n": 1,
+            "passed": true,
+            "details": "independent task expectation must match"
+          },
+          {
+            "gate_what": "depth_honored",
+            "checked_n": 1,
+            "passed": true,
+            "details": "executed depth must equal contract depth"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 3,
+      "event_type": "package_completed",
+      "payload": {
+        "node_id": "delta",
+        "output_kind": "delta",
+        "evidence": [
+          "evidence://affine.bias/v1/step/1"
+        ],
+        "knowledge_usage": [
+          {
+            "id": "affine.bias",
+            "version": "v1",
+            "step": 1
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 4,
+      "event_type": "quality_gate",
+      "payload": {
+        "node_id": "conclusion",
+        "reports": [
+          {
+            "gate_what": "non_empty",
+            "checked_n": 2,
+            "passed": true,
+            "details": "result value must be non-empty"
+          },
+          {
+            "gate_what": "finite_numeric",
+            "checked_n": 1,
+            "passed": true,
+            "details": "all numeric outputs must be finite"
+          },
+          {
+            "gate_what": "task_oracle",
+            "checked_n": 1,
+            "passed": true,
+            "details": "independent task expectation must match"
+          },
+          {
+            "gate_what": "depth_honored",
+            "checked_n": 1,
+            "passed": true,
+            "details": "executed depth must equal contract depth"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 5,
+      "event_type": "package_completed",
+      "payload": {
+        "node_id": "conclusion",
+        "output_kind": "conclusion",
+        "evidence": [
+          "evidence://affine.bias/v1/step/1"
+        ],
+        "knowledge_usage": []
+      }
+    },
+    {
+      "sequence": 6,
+      "event_type": "meeting_completed",
+      "payload": {
+        "final_node": "conclusion"
+      }
+    }
+  ],
+  "schema": "dihong.core.short-meeting.v1",
+  "status": "PASS",
+  "recheck_nodes": [
+    "delta",
+    "conclusion"
+  ],
+  "public_case": {
+    "vector": [
+      1.0,
+      -1.0
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bias": [
+      0.0,
+      0.0
+    ],
+    "knowledge_v1": [
+      0.5,
+      -0.25
+    ],
+    "router_weight": 1.0,
+    "threshold": 0.5
+  },
+  "checks": {
+    "all_quality_checks_nonempty": true,
+    "all_quality_gates_passed_at_execution": true,
+    "knowledge_v1_evidence_present": true,
+    "structured_output_not_delta": true,
+    "version_recheck_covers_descendants": true
+  }
+}

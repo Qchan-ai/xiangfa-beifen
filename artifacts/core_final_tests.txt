@@ -1,0 +1,17 @@
+test_actual_parameter_budgets_and_unsupported_modes (test_core.CoreContractTests.test_actual_parameter_budgets_and_unsupported_modes) ... ok
+test_empty_or_wrong_results_cannot_pass_quality (test_core.CoreContractTests.test_empty_or_wrong_results_cannot_pass_quality) ... ok
+test_empty_outputs_and_persistent_write_failures_have_no_false_success (test_core.CoreContractTests.test_empty_outputs_and_persistent_write_failures_have_no_false_success) ... ok
+test_invalid_agenda_and_failed_quality_do_not_deliver (test_core.CoreContractTests.test_invalid_agenda_and_failed_quality_do_not_deliver) ... ok
+test_invalidation_and_knowledge_recheck_cover_all_descendants (test_core.CoreContractTests.test_invalidation_and_knowledge_recheck_cover_all_descendants) ... ok
+test_knowledge_version_and_applicability_are_hard_gates (test_core.CoreContractTests.test_knowledge_version_and_applicability_are_hard_gates) ... ok
+test_neural_and_structured_operators_execute_with_different_semantics (test_core.CoreContractTests.test_neural_and_structured_operators_execute_with_different_semantics) ... ok
+test_public_core_demo_writes_versioned_evidence (test_core.CoreContractTests.test_public_core_demo_writes_versioned_evidence) ... ok
+test_short_meeting_commits_through_the_real_write_path (test_core.CoreContractTests.test_short_meeting_commits_through_the_real_write_path) ... ok
+test_short_meeting_uses_dependencies_not_declaration_order (test_core.CoreContractTests.test_short_meeting_uses_dependencies_not_declaration_order) ... ok
+test_single_writer_and_base_version_leave_no_partial_write (test_core.CoreContractTests.test_single_writer_and_base_version_leave_no_partial_write) ... ok
+test_structured_output_cannot_be_disguised_as_neural_delta (test_core.CoreContractTests.test_structured_output_cannot_be_disguised_as_neural_delta) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.012s
+
+OK

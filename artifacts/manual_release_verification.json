@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "zip": "E:\\DoubaoWork\\projects\\dihong_dynamic_manual.zip",
+  "entries": 125,
+  "bytes": 301502,
+  "sha256": "f1b68dcfa74d71c66e90cbd80e3c195b28413c0b25c4d38a83629455fa592d5b",
+  "crc_error": null,
+  "missing_required_entries": [],
+  "source_files_parsed": 35,
+  "numpy_imports": [],
+  "legacy_tests_in_acceptance": 0,
+  "changes": {
+    "added": 6,
+    "modified": 8,
+    "unchanged": 32,
+    "deleted": 0
+  }
+}

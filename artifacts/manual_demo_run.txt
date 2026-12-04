@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "active_version": 4,
+  "active_nodes": [
+    "delta",
+    "conclusion"
+  ],
+  "checks": {
+    "planner_removed_noop": true,
+    "wrong_plan_evaluated_every_case_and_rejected": true,
+    "knowledge_change_requires_recheck": true,
+    "model_replan_promoted": true,
+    "active_manual_is_dynamic_content": true,
+    "all_final_tasks_match": true
+  },
+  "output": "E:\\DoubaoWork\\projects\\dihong\\artifacts\\manual_demo\\result.json"
+}

@@ -1,0 +1,23 @@
+test_combine_modes_and_append_have_distinct_state (test_runtime.GeneralOperatorTests.test_combine_modes_and_append_have_distinct_state) ... ok
+test_dynamic_depth_executes_requested_iterations (test_runtime.GeneralOperatorTests.test_dynamic_depth_executes_requested_iterations) ... ok
+test_seeded_randomness_is_replayable (test_runtime.GeneralOperatorTests.test_seeded_randomness_is_replayable) ... ok
+test_token_dispatch_and_stream_clock_execute_each_token (test_runtime.GeneralOperatorTests.test_token_dispatch_and_stream_clock_execute_each_token) ... ok
+test_valid_when_capacity_and_time_are_real_gates (test_runtime.GeneralOperatorTests.test_valid_when_capacity_and_time_are_real_gates) ... ok
+test_multi_meeting_wait_frees_compute_but_retains_allocation (test_runtime.ResourceTests.test_multi_meeting_wait_frees_compute_but_retains_allocation) ... ok
+test_queued_meetings_do_not_consume_resident_budget_before_admission (test_runtime.ResourceTests.test_queued_meetings_do_not_consume_resident_budget_before_admission) ... ok
+test_resource_ledger_measures_and_leaves_gpu_unknown (test_runtime.ResourceTests.test_resource_ledger_measures_and_leaves_gpu_unknown) ... ok
+test_checkpoint_restores_live_wait_without_replaying_completed_nodes (test_runtime.RuntimeTests.test_checkpoint_restores_live_wait_without_replaying_completed_nodes) ... ok
+test_dynamic_append_executes_only_new_node (test_runtime.RuntimeTests.test_dynamic_append_executes_only_new_node) ... ok
+test_external_wait_resume_preserves_results_and_does_not_replay (test_runtime.RuntimeTests.test_external_wait_resume_preserves_results_and_does_not_replay) ... ok
+test_incremental_input_uses_lcp_and_marks_suffix (test_runtime.RuntimeTests.test_incremental_input_uses_lcp_and_marks_suffix) ... ok
+test_negative_cascade_recomputes_all_descendants (test_runtime.RuntimeTests.test_negative_cascade_recomputes_all_descendants) ... ok
+test_ownership_transfer_checks_old_owner_basis_and_version (test_runtime.RuntimeTests.test_ownership_transfer_checks_old_owner_basis_and_version) ... ok
+test_residency_wait_and_swap_boundaries (test_runtime.RuntimeTests.test_residency_wait_and_swap_boundaries) ... ok
+test_stream_output_does_not_imply_expert_release (test_runtime.RuntimeTests.test_stream_output_does_not_imply_expert_release) ... ok
+test_trace_cleanup_requires_sealed_and_no_cross_reference (test_runtime.RuntimeTests.test_trace_cleanup_requires_sealed_and_no_cross_reference) ... ok
+test_world_rollout_has_checkpoint_rollback (test_runtime.RuntimeTests.test_world_rollout_has_checkpoint_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.012s
+
+OK

@@ -1,0 +1,22 @@
+{
+  "schema": "dihong.dynamic-manual-release.v1",
+  "version": "0.5.0",
+  "current_acceptance": {
+    "manual_contract_tests": 7,
+    "independent_artifact_checks": 11
+  },
+  "legacy_tests_in_acceptance": 0,
+  "source_files_parsed": 35,
+  "numpy_imports": [],
+  "changes": {
+    "added": 6,
+    "modified": 8,
+    "unchanged": 32,
+    "deleted": 0
+  },
+  "required_results": {
+    "manual_tests": "artifacts/manual_current_tests.txt",
+    "demo": "artifacts/manual_demo/result.json",
+    "independent_verification": "artifacts/manual_demo/verification.json"
+  }
+}

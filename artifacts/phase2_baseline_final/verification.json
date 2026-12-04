@@ -1,0 +1,178 @@
+{
+  "status": "PASS",
+  "artifact_directory": "E:\\DoubaoWork\\projects\\dihong\\artifacts\\phase2_baseline_final",
+  "formal_rows": 400,
+  "warmup_rows": 20,
+  "independent_oracle_checks": 420,
+  "memory_samples_checked": 840,
+  "checks": [
+    {
+      "name": "formal row count",
+      "passed": true,
+      "details": {
+        "actual": 400,
+        "expected": 400
+      }
+    },
+    {
+      "name": "warmup row count",
+      "passed": true,
+      "details": {
+        "actual": 20,
+        "expected": 20
+      }
+    },
+    {
+      "name": "workload row count",
+      "passed": true,
+      "details": 100
+    },
+    {
+      "name": "identity is consistent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all oracle self-tests passed",
+      "passed": true,
+      "details": {
+        "equivalent_candidate_passed": true,
+        "incorrect_logits_failed": true,
+        "incorrect_label_failed": true,
+        "missing_knowledge_failed": true
+      }
+    },
+    {
+      "name": "measured source identity",
+      "passed": true,
+      "details": "3191f8248ad12025d93aed493ccb090b92325035f7bf65d203237711d1b32151"
+    },
+    {
+      "name": "runtime config identity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "benchmark contract identity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "formal execution sequence",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "warmup phases",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "formal phases",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "every output independently rechecked",
+      "passed": true,
+      "details": 420
+    },
+    {
+      "name": "all quality oracles passed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all Windows memory samples supported",
+      "passed": true,
+      "details": 840
+    },
+    {
+      "name": "framework_overhead/baseline resource expectation",
+      "passed": true,
+      "details": {
+        "actual": {
+          "load_count": 100,
+          "hit_count": 0,
+          "eviction_count": 0
+        },
+        "expected_subset": {
+          "load_count": 100,
+          "hit_count": 0
+        }
+      }
+    },
+    {
+      "name": "framework_overhead/candidate resource expectation",
+      "passed": true,
+      "details": {
+        "actual": {
+          "load_count": 100,
+          "hit_count": 0,
+          "eviction_count": 0
+        },
+        "expected_subset": {
+          "load_count": 100,
+          "hit_count": 0
+        }
+      }
+    },
+    {
+      "name": "framework_overhead has no excluded pairs",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "knowledge_reuse/baseline resource expectation",
+      "passed": true,
+      "details": {
+        "actual": {
+          "load_count": 100,
+          "hit_count": 0,
+          "eviction_count": 0
+        },
+        "expected_subset": {
+          "load_count": 100,
+          "hit_count": 0
+        }
+      }
+    },
+    {
+      "name": "knowledge_reuse/candidate resource expectation",
+      "passed": true,
+      "details": {
+        "actual": {
+          "load_count": 1,
+          "hit_count": 99,
+          "eviction_count": 0
+        },
+        "expected_subset": {
+          "load_count": 1,
+          "hit_count": 99
+        }
+      }
+    },
+    {
+      "name": "knowledge_reuse has no excluded pairs",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "no invalid formal samples",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "no invalid warmup samples",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all per-row audits",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "scope": "Artifact/internal-contract verification only; not an LLM performance or quality validation."
+}

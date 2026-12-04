@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "order": [
+    "delta",
+    "conclusion"
+  ],
+  "final_value": {
+    "label": "high",
+    "score": 1.5
+  },
+  "recheck_nodes": [
+    "delta",
+    "conclusion"
+  ],
+  "checks": {
+    "all_quality_checks_nonempty": true,
+    "all_quality_gates_passed_at_execution": true,
+    "knowledge_v1_evidence_present": true,
+    "structured_output_not_delta": true,
+    "version_recheck_covers_descendants": true
+  },
+  "output": "E:\\DoubaoWork\\projects\\dihong\\artifacts\\core_demo\\result.json"
+}

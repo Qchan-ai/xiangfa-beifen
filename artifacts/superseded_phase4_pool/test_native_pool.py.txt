@@ -1,0 +1,202 @@
+from __future__ import annotations
+
+import dataclasses
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from dihong.native.demo import build_demo
+from dihong.native.engine import mean_axes
+from dihong.native.lifecycle_demo import run_lifecycle_demo
+from dihong.native.meeting import NativeMeetingRuntime
+from dihong.native.pool import (
+    CapacityError,
+    ClaimQuotaExceeded,
+    NativeKnowledgePool,
+    PoolError,
+)
+from dihong.native.specs import KnowledgeAddress, KnowledgeEntry
+from test_native import (
+    ADDRESS_1,
+    ADDRESS_2,
+    ADMISSION,
+    PARTS,
+    buffer,
+    make_library,
+)
+
+SEATS = (1, 1, 1, 1, 1, 1, 2)
+
+
+def add_entry(library, name: str, values: tuple[float, float]) -> KnowledgeEntry:
+    entry = KnowledgeEntry(KnowledgeAddress(PARTS + (name,)), f"{name}的完整定义", buffer((2,), values))
+    library.add(entry, ADMISSION)
+    return entry
+
+
+def record(pool: NativeKnowledgePool, address: KnowledgeAddress) -> dict:
+    return next(item for item in pool.snapshot() if item["address"] == address.key)
+
+
+class NativePoolTests(unittest.TestCase):
+    def test_claim_survives_compute_lease_and_idle_ttl_starts_at_expert_release(self) -> None:
+        library = make_library()
+        entry = library.entry(ADDRESS_1)
+        pool = NativeKnowledgePool(library, capacity_parameters=10, idle_ttl=7.0, protection_window=0.0)
+        with pool.lease_many("m1", "expert", (entry,), now=0.0):
+            pool.mark_used("m1", "expert", ADDRESS_1, now=0.0)
+        self.assertEqual(pool.claimed_parameters("m1", "expert"), 2)
+        pool.sweep(now=6.0)
+        self.assertTrue(pool.is_active(ADDRESS_1))
+        pool.release_expert("m1", "expert", now=1.0)
+        self.assertEqual(pool.claimed_parameters("m1", "expert"), 0)
+        pool.sweep(now=7.999)
+        self.assertTrue(pool.is_active(ADDRESS_1))
+        pool.sweep(now=8.0)
+        self.assertFalse(pool.is_active(ADDRESS_1))
+        self.assertIs(library.entry(ADDRESS_1), entry)
+
+    def test_nested_leases_and_cross_meeting_last_release(self) -> None:
+        library = make_library()
+        entry = library.entry(ADDRESS_1)
+        pool = NativeKnowledgePool(library, 10, idle_ttl=7.0, protection_window=0.0)
+        with pool.lease_many("m1", "expert", (entry,), now=0.0):
+            with pool.lease_many("m1", "expert", (entry,), now=0.0):
+                with pool.lease_many("m2", "expert", (entry,), now=0.0):
+                    self.assertEqual(record(pool, ADDRESS_1)["leases"], 3)
+            self.assertEqual(record(pool, ADDRESS_1)["leases"], 1)
+        pool.release_expert("m1", "expert", now=1.0)
+        self.assertIsNone(record(pool, ADDRESS_1)["idle_since"])
+        pool.release_expert("m2", "expert", now=3.0)
+        self.assertEqual(record(pool, ADDRESS_1)["idle_since"], 3.0)
+        pool.sweep(9.999)
+        self.assertTrue(pool.is_active(ADDRESS_1))
+        pool.sweep(10.0)
+        self.assertFalse(pool.is_active(ADDRESS_1))
+
+    def test_quota_and_capacity_failures_have_no_partial_side_effects(self) -> None:
+        library = make_library()
+        third = add_entry(library, "合成", (0.1, 0.1))
+        fourth = add_entry(library, "校验", (-0.1, 0.1))
+        entries = [library.entry(ADDRESS_1), library.entry(ADDRESS_2)]
+        quota_pool = NativeKnowledgePool(library, 20, per_expert_claim_parameters=3)
+        with self.assertRaises(ClaimQuotaExceeded):
+            quota_pool.claim_many("m1", "expert", entries, now=0.0)
+        self.assertEqual(quota_pool.stats()["load_count"], 0)
+        self.assertEqual(quota_pool.stats()["active_entries"], 0)
+
+        pool = NativeKnowledgePool(library, 4, idle_ttl=7.0, protection_window=0.0)
+        pool.claim_many("m1", "e1", entries, now=0.0)
+        pool.pin("protect-first", (ADDRESS_1,), ttl=30.0, now=0.0)
+        before = pool.snapshot()
+        with self.assertRaises(CapacityError):
+            pool.claim_many("m2", "e2", (third, fourth), now=10.0)
+        self.assertEqual(pool.snapshot(), before)
+        self.assertTrue(pool.is_active(ADDRESS_1))
+        self.assertTrue(pool.is_active(ADDRESS_2))
+        self.assertFalse(pool.is_active(third.address))
+        self.assertFalse(pool.is_active(fourth.address))
+
+    def test_full_eviction_ignores_claims_but_respects_protection_and_pin(self) -> None:
+        library = make_library()
+        third = add_entry(library, "合成", (0.1, 0.1))
+        first = library.entry(ADDRESS_1)
+        second = library.entry(ADDRESS_2)
+        pool = NativeKnowledgePool(library, 4, idle_ttl=7.0, protection_window=7.0)
+        pool.claim_many("m1", "e1", (first, second), now=0.0)
+        with self.assertRaises(CapacityError):
+            pool.claim_many("m2", "e2", (third,), now=6.999)
+        self.assertEqual(pool.stats()["eviction_count"], 0)
+        pool.pin("seat-first", (ADDRESS_1,), ttl=30.0, now=7.0)
+        pool.claim_many("m2", "e2", (third,), now=8.0)
+        self.assertTrue(pool.is_active(ADDRESS_1))
+        self.assertFalse(pool.is_active(ADDRESS_2))
+        self.assertTrue(pool.is_active(third.address))
+        self.assertEqual(pool.claimed_parameters("m1", "e1"), 2)
+        self.assertGreaterEqual(pool.stats()["eviction_count"], 1)
+
+    def test_active_lease_cannot_be_evicted_or_released(self) -> None:
+        library = make_library()
+        first = library.entry(ADDRESS_1)
+        second = library.entry(ADDRESS_2)
+        pool = NativeKnowledgePool(library, 2, protection_window=0.0)
+        with pool.lease_many("m1", "expert", (first,), now=0.0):
+            with self.assertRaises(PoolError):
+                pool.release_expert("m1", "expert", now=1.0)
+            with self.assertRaises(CapacityError):
+                pool.claim_many("m2", "other", (second,), now=2.0)
+            self.assertTrue(pool.is_active(ADDRESS_1))
+
+    def test_native_engine_uses_pool_without_changing_numerics_or_knowledge_purity(self) -> None:
+        hierarchy, bindings, library = build_demo()
+        pool = NativeKnowledgePool(library, capacity_parameters=4)
+        runtime = NativeMeetingRuntime(hierarchy, bindings, pool)
+        first = runtime.run("m1", (1.0, -1.0), SEATS, mean_axes, now=0.0)
+        first_identities = {use.address: use.buffer_identity for use in first.knowledge_usage}
+        self.assertEqual(pool.stats()["load_count"], 2)
+        self.assertEqual(pool.stats()["hit_count"], 0)
+        runtime.end_meeting("m1", now=1.0)
+        second = runtime.run("m2", (1.0, -1.0), SEATS, mean_axes, now=2.0)
+        runtime.end_meeting("m2", now=3.0)
+        self.assertEqual(first.output, second.output)
+        self.assertEqual(second.output, (1.075, -0.95))
+        self.assertEqual(pool.stats()["load_count"], 2)
+        self.assertEqual(pool.stats()["hit_count"], 2)
+        self.assertEqual(pool.stats()["claim_count"], 0)
+        self.assertEqual(
+            first_identities,
+            {use.address: use.buffer_identity for use in second.knowledge_usage},
+        )
+        for entry in (library.entry(ADDRESS_1), library.entry(ADDRESS_2)):
+            self.assertEqual(
+                {field.name for field in dataclasses.fields(entry)},
+                {"address", "what", "parameters"},
+            )
+
+    def test_waiting_and_seat_hold_release_claims_and_preserve_negative_status(self) -> None:
+        hierarchy, bindings, library = build_demo()
+        pool = NativeKnowledgePool(library, 4, idle_ttl=7.0)
+        runtime = NativeMeetingRuntime(hierarchy, bindings, pool)
+        runtime.run("m1", (1.0, -1.0), SEATS, mean_axes, now=0.0)
+        runtime.wait_external("m1", "L7B", now=1.0)
+        hold = runtime.leave_with_seat(
+            "m1",
+            "L7A",
+            summary="旧结论摘要",
+            evidence="event://m1/L7A",
+            status="superseded",
+            supersedes="event://m1/L7A-v2",
+            pinned_addresses=(ADDRESS_1,),
+            seat_ttl=30.0,
+            now=2.0,
+        )
+        self.assertEqual(pool.stats()["claim_count"], 0)
+        recalled = runtime.recall_seat(hold.seat_id, now=3.0)
+        self.assertEqual(recalled.status, "superseded")
+        self.assertEqual(recalled.supersedes, "event://m1/L7A-v2")
+        self.assertIn(ADDRESS_1, recalled.pinned_addresses)
+        pool.sweep(now=9.0)
+        self.assertTrue(pool.is_active(ADDRESS_1))
+        self.assertFalse(pool.is_active(ADDRESS_2))
+        pool.sweep(now=32.0)
+        self.assertTrue(pool.is_active(ADDRESS_1))
+        pool.sweep(now=39.0)
+        self.assertFalse(pool.is_active(ADDRESS_1))
+
+    def test_public_lifecycle_demo_writes_verifiable_result(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "lifecycle"
+            summary = run_lifecycle_demo(output)
+            self.assertEqual(summary["status"], "PASS")
+            self.assertEqual(summary["load_count"], 2)
+            self.assertEqual(summary["hit_count"], 2)
+            self.assertEqual(summary["active_private_copies"], 0)
+            saved = json.loads((output / "result.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved["first_output"], [1.075, -0.95])
+            self.assertEqual(saved["recalled_seat"]["status"], "superseded")
+            self.assertTrue(saved["checks"]["knowledge_stayed_pure"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "status_and_short_meeting",
+      "passed": true
+    },
+    {
+      "check": "agenda_order_and_dependencies",
+      "passed": true
+    },
+    {
+      "check": "delta_recomputed",
+      "passed": true
+    },
+    {
+      "check": "state_recomputed",
+      "passed": true
+    },
+    {
+      "check": "conclusion_recomputed",
+      "passed": true
+    },
+    {
+      "check": "structured_output_split",
+      "passed": true
+    },
+    {
+      "check": "quality_was_real",
+      "passed": true
+    },
+    {
+      "check": "knowledge_evidence_inherited",
+      "passed": true
+    },
+    {
+      "check": "knowledge_activation_auditable",
+      "passed": true
+    },
+    {
+      "check": "version_recheck_is_cascading",
+      "passed": true
+    },
+    {
+      "check": "adversarial_mutations_detected",
+      "passed": true
+    }
+  ]
+}

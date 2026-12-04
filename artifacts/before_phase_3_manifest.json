@@ -1,0 +1,111 @@
+{
+  "created_at": "2026-12-03T10:27:21.284112+00:00",
+  "file_count": 21,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 40,
+      "sha256": "997e59790bdb181b354598984d58f6f37d2ebbbe6020e837de6c13cc41a1dd42"
+    },
+    {
+      "path": "PHASE2_BASELINE.md",
+      "bytes": 6958,
+      "sha256": "613ca7df432fcd21e4c9da4c1d5c3de55b7bbf89634444a92a9bca3ccfe6539e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5488,
+      "sha256": "8b1b99ef1ff73f02f97f789b927326b2562bb19c34d0549855397dacad377f5c"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 6074,
+      "sha256": "73e109161e0fe2a597fb0b72abad589dd44a375b334f10778086924723a5916b"
+    },
+    {
+      "path": "config/benchmark.json",
+      "bytes": 1376,
+      "sha256": "5092884dd853d23031b360958c553c7def232df42aefca74ec777545db5e51b0"
+    },
+    {
+      "path": "config/bootstrap.json",
+      "bytes": 643,
+      "sha256": "690e3980da6d852cde5d0827fb6f239d61958dee6bb2f159135130202a6f3ad5"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 361,
+      "sha256": "ee5120a4c37b7bd959ad287028bf60e2ef21b279f05a3bfcda7ba43bd522f8fd"
+    },
+    {
+      "path": "src/dihong/__init__.py",
+      "bytes": 73,
+      "sha256": "d2ff4eb107648da54bc6ff75ac3e64b4da3c00e71d0aa373b5d14103f6f6fd56"
+    },
+    {
+      "path": "src/dihong/__main__.py",
+      "bytes": 63,
+      "sha256": "cde309cd8a8eceda54d93af3b78b459f3e9f74d6ca8d4006bbad348f10ba3ad5"
+    },
+    {
+      "path": "src/dihong/benchmark.py",
+      "bytes": 26724,
+      "sha256": "28bfdeaa27b051c15a74cffeb281ab180f563e53f7812f7c546bce6545d07996"
+    },
+    {
+      "path": "src/dihong/contracts.py",
+      "bytes": 3550,
+      "sha256": "8a024d986c4c4367da372477d466c92aa446f9f912ffca4fa0b01b05a4a915a9"
+    },
+    {
+      "path": "src/dihong/demo.py",
+      "bytes": 4892,
+      "sha256": "aebc1b07160f00bda10a1286a4050e158459802dc3d1a1fc61346ced8f3d61ef"
+    },
+    {
+      "path": "src/dihong/experts.py",
+      "bytes": 7415,
+      "sha256": "e32cb09f18e332dced4ecc0488ebba71695fcedfa2c4877547c3b7ccd8693590"
+    },
+    {
+      "path": "src/dihong/knowledge.py",
+      "bytes": 11585,
+      "sha256": "0d77d7682b11c034c509745f08e7c8ab65ae12eb350ba7281d1239838f315f11"
+    },
+    {
+      "path": "src/dihong/meeting.py",
+      "bytes": 11426,
+      "sha256": "e50b63ae97358685489fbed7bc8b630258230f7d99193dd989100b0e8c68a736"
+    },
+    {
+      "path": "src/dihong/process.py",
+      "bytes": 2104,
+      "sha256": "dd75ad24faba3719033edf54af5a1576befc25b4bed437057733e3da045fd940"
+    },
+    {
+      "path": "src/dihong/quality.py",
+      "bytes": 3570,
+      "sha256": "d4bbcfc005ecef19ddeba80669238562f037d833c064effb7e483af4984fdf3e"
+    },
+    {
+      "path": "src/dihong/storage.py",
+      "bytes": 2352,
+      "sha256": "2597fa40c25d87caada50a381bdd8b4238e1e56bee964d2a377747e5a5341944"
+    },
+    {
+      "path": "tests/test_benchmark.py",
+      "bytes": 4392,
+      "sha256": "2c6813f4106a5290bc6617b4c271c0ea096127b5fac6ea3723508223880fd1e0"
+    },
+    {
+      "path": "tests/test_prototype.py",
+      "bytes": 10606,
+      "sha256": "d5f28e2aac6e280fdc43a668c110f2183720474984efa3d13b0dae7748bf4dbc"
+    },
+    {
+      "path": "tests/verify_benchmark_artifacts.py",
+      "bytes": 7434,
+      "sha256": "5edb8de79b39fe70a28bfe1ea1b9c5f1c632f10b9d51274924807e9daa011759"
+    }
+  ]
+}

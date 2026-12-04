@@ -1,0 +1,54 @@
+{
+  "identity": {
+    "run_id": "5cb0229131834f93956ed18d4f513956",
+    "created_at": "2026-12-03T09:31:00.610006+00:00",
+    "codebase_sha256": "c5c9157a698a0b2ebfcd9cd3e457eb3a2b46cfd95aaa81a7ac3f756d3027cda7",
+    "runtime_config_sha256": "690e3980da6d852cde5d0827fb6f239d61958dee6bb2f159135130202a6f3ad5",
+    "benchmark_contract_sha256": "5092884dd853d23031b360958c553c7def232df42aefca74ec777545db5e51b0",
+    "python": "3.13.18",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "dependencies": "Python standard library only",
+    "clock_resolution_s": {
+      "perf_counter": 1e-07,
+      "process_time": 1e-07
+    }
+  },
+  "contract": {
+    "samples": 100,
+    "warmup": 5,
+    "bootstrap_resamples": 2000,
+    "seed": 20261203,
+    "workload_minimum_margin": 0.25,
+    "oracle": {
+      "absolute_tolerance": 1e-12,
+      "invalid_sample_budget": 0,
+      "quality_mismatch_budget": 0,
+      "required_knowledge_usage": true
+    },
+    "timing": {
+      "included": "expert execution, agenda validation, capability selection, quality gates and in-memory event logging",
+      "excluded": "runtime/expert construction, artifact persistence and terminal rendering",
+      "order": "alternating paired execution; original order retained",
+      "statistics": "median, min, max, p95 and paired percentile bootstrap 95% interval",
+      "performance_verdict": "descriptive baseline only; no optimization ACCEPT"
+    },
+    "memory": {
+      "source": "whole-process Windows working-set counters",
+      "role": "context only; not a per-meeting allocation measurement"
+    },
+    "comparisons": [
+      {
+        "experiment": "framework_overhead",
+        "baseline": "fixed_cold",
+        "candidate": "meeting_cold",
+        "axis": "fixed direct calls versus the meeting runtime; both knowledge pools start cold per sample"
+      },
+      {
+        "experiment": "knowledge_reuse",
+        "baseline": "meeting_cold",
+        "candidate": "meeting_shared",
+        "axis": "persistent active knowledge across meetings; the meeting runtime and agenda remain identical"
+      }
+    ]
+  }
+}

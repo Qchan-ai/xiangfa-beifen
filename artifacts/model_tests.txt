@@ -1,0 +1,12 @@
+test_direct_composite_and_meeting_use_same_parameters_and_result (test_model.NativeModelIntegrationTests.test_direct_composite_and_meeting_use_same_parameters_and_result) ... ok
+test_top_level_improvement_uses_native_planner_and_real_validation (test_model.NativeModelIntegrationTests.test_top_level_improvement_uses_native_planner_and_real_validation) ... ok
+test_two_experts_share_one_pool_object_and_one_load (test_model.NativeModelIntegrationTests.test_two_experts_share_one_pool_object_and_one_load) ... ok
+test_independent_process_writes_and_parent_reads_committed_state (test_model.PersistenceTests.test_independent_process_writes_and_parent_reads_committed_state) ... ok
+test_new_node_cannot_smuggle_expert_weights_under_new_identity (test_model.PersistenceTests.test_new_node_cannot_smuggle_expert_weights_under_new_identity) ... ok
+test_registry_reloads_exact_manual_and_active_pointer (test_model.PersistenceTests.test_registry_reloads_exact_manual_and_active_pointer) ... ok
+test_stale_parent_cannot_promote_over_another_registry_instance (test_model.PersistenceTests.test_stale_parent_cannot_promote_over_another_registry_instance) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.142s
+
+OK

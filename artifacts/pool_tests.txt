@@ -1,0 +1,14 @@
+test_adaptive_eviction_and_reacquire_are_counted (test_pool.SharedPoolTests.test_adaptive_eviction_and_reacquire_are_counted) ... ok
+test_capacity_never_evicts_active_knowledge (test_pool.SharedPoolTests.test_capacity_never_evicts_active_knowledge) ... ok
+test_claim_is_not_permanent_eviction_immunity (test_pool.SharedPoolTests.test_claim_is_not_permanent_eviction_immunity) ... ok
+test_cross_meeting_reuse_shares_identity_and_loads_once (test_pool.SharedPoolTests.test_cross_meeting_reuse_shares_identity_and_loads_once) ... ok
+test_nested_references_release_only_after_last_lease (test_pool.SharedPoolTests.test_nested_references_release_only_after_last_lease) ... ok
+test_prefetch_cannot_displace_active_entry (test_pool.SharedPoolTests.test_prefetch_cannot_displace_active_entry) ... ok
+test_retention_score_uses_history_cost_and_pressure (test_pool.SharedPoolTests.test_retention_score_uses_history_cost_and_pressure) ... ok
+test_unclaimed_entries_evict_before_primary_claim (test_pool.SharedPoolTests.test_unclaimed_entries_evict_before_primary_claim) ... ok
+test_version_change_marks_consumers_for_recheck (test_pool.SharedPoolTests.test_version_change_marks_consumers_for_recheck) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

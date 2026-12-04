@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "selected_experts": 8,
+  "unique_knowledge_entries": 2,
+  "expert_parameter_limit": 4000000,
+  "knowledge_parameter_limit": 1000000,
+  "output": [
+    1.075,
+    -0.95
+  ],
+  "result_path": "E:\\DoubaoWork\\projects\\dihong\\artifacts\\native_demo\\result.json"
+}

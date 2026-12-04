@@ -1,0 +1,64 @@
+test_empty_or_wrong_results_cannot_pass_quality (test_core.CoreContractTests.test_empty_or_wrong_results_cannot_pass_quality) ... ok
+test_invalid_agenda_and_failed_quality_do_not_deliver (test_core.CoreContractTests.test_invalid_agenda_and_failed_quality_do_not_deliver) ... ok
+test_invalidation_and_knowledge_recheck_cover_all_descendants (test_core.CoreContractTests.test_invalidation_and_knowledge_recheck_cover_all_descendants) ... ERROR
+test_knowledge_version_and_applicability_are_hard_gates (test_core.CoreContractTests.test_knowledge_version_and_applicability_are_hard_gates) ... ok
+test_neural_and_structured_operators_execute_with_different_semantics (test_core.CoreContractTests.test_neural_and_structured_operators_execute_with_different_semantics) ... ok
+test_public_core_demo_writes_versioned_evidence (test_core.CoreContractTests.test_public_core_demo_writes_versioned_evidence) ... ERROR
+test_short_meeting_uses_dependencies_not_declaration_order (test_core.CoreContractTests.test_short_meeting_uses_dependencies_not_declaration_order) ... ERROR
+test_single_writer_and_base_version_leave_no_partial_write (test_core.CoreContractTests.test_single_writer_and_base_version_leave_no_partial_write) ... ok
+test_structured_output_cannot_be_disguised_as_neural_delta (test_core.CoreContractTests.test_structured_output_cannot_be_disguised_as_neural_delta) ... ok
+
+======================================================================
+ERROR: test_invalidation_and_knowledge_recheck_cover_all_descendants (test_core.CoreContractTests.test_invalidation_and_knowledge_recheck_cover_all_descendants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DoubaoWork\projects\dihong\tests\test_core.py", line 200, in test_invalidation_and_knowledge_recheck_cover_all_descendants
+    result = ShortMeeting(catalog).run("recheck", nodes)
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 240, in run
+    inputs = self._resolve_inputs(ready.inputs, outputs)
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 179, in _resolve_inputs
+    return {key: ShortMeeting._resolve_inputs(item, outputs) for key, item in value.items()}
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 174, in _resolve_inputs
+    resolved = resolved[int(part)]
+                        ~~~^^^^^^
+ValueError: invalid literal for int() with base 10: 'state'
+
+======================================================================
+ERROR: test_public_core_demo_writes_versioned_evidence (test_core.CoreContractTests.test_public_core_demo_writes_versioned_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DoubaoWork\projects\dihong\tests\test_core.py", line 221, in test_public_core_demo_writes_versioned_evidence
+    summary = run_core_demo(output)
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\demo.py", line 66, in run_core_demo
+    result = ShortMeeting(catalog, agenda_card_version="core-short-v1").run("core-demo", nodes)
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 240, in run
+    inputs = self._resolve_inputs(ready.inputs, outputs)
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 179, in _resolve_inputs
+    return {key: ShortMeeting._resolve_inputs(item, outputs) for key, item in value.items()}
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 174, in _resolve_inputs
+    resolved = resolved[int(part)]
+                        ~~~^^^^^^
+ValueError: invalid literal for int() with base 10: 'state'
+
+======================================================================
+ERROR: test_short_meeting_uses_dependencies_not_declaration_order (test_core.CoreContractTests.test_short_meeting_uses_dependencies_not_declaration_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\DoubaoWork\projects\dihong\tests\test_core.py", line 160, in test_short_meeting_uses_dependencies_not_declaration_order
+    result = ShortMeeting(ready_catalog()).run("short-1", nodes)
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 240, in run
+    inputs = self._resolve_inputs(ready.inputs, outputs)
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 179, in _resolve_inputs
+    return {key: ShortMeeting._resolve_inputs(item, outputs) for key, item in value.items()}
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "E:\DoubaoWork\projects\dihong\src\dihong\core\meeting.py", line 174, in _resolve_inputs
+    resolved = resolved[int(part)]
+                        ~~~^^^^^^
+ValueError: invalid literal for int() with base 10: 'state'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.006s
+
+FAILED (errors=3)

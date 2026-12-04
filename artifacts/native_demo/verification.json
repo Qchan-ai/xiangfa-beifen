@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks": {
+    "status_is_pass": true,
+    "all_embedded_checks_pass": true,
+    "exact_selected_path": true,
+    "exact_selected_levels": true,
+    "all_scores_zero": true,
+    "global_weights_equal": true,
+    "global_weights_sum_to_one": true,
+    "actual_expert_counts_not_fixed_at_cap": true,
+    "actual_knowledge_counts_not_fixed_at_cap": true,
+    "exact_knowledge_addresses": true,
+    "two_knowledge_uses": true,
+    "independently_recomputed_output": true,
+    "eight_graph_nodes": true,
+    "training_not_falsely_claimed": true
+  },
+  "check_count": 14
+}

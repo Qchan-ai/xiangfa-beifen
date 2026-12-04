@@ -1,0 +1,196 @@
+"""Meeting lifecycle around native MoE execution and the shared knowledge pool."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Mapping, Sequence
+
+from dihong.native.engine import AxisAggregator, ForwardResult, NativeMoeEngine
+from dihong.native.library import BindingTable
+from dihong.native.pool import NativeKnowledgePool
+from dihong.native.specs import ContractError, ExpertHierarchy, KnowledgeAddress
+
+
+@dataclass(frozen=True)
+class SeatHold:
+    seat_id: str
+    meeting_id: str
+    expert_name: str
+    summary: str
+    evidence: str
+    status: str
+    supersedes: str | None
+    pinned_addresses: tuple[KnowledgeAddress, ...]
+    expires_at: float
+
+
+class NativeMeetingRuntime:
+    def __init__(
+        self,
+        hierarchy: ExpertHierarchy,
+        bindings: BindingTable,
+        pool: NativeKnowledgePool,
+        engine: NativeMoeEngine | None = None,
+    ) -> None:
+        self.hierarchy = hierarchy
+        self.bindings = bindings
+        self.pool = pool
+        self.engine = engine or NativeMoeEngine()
+        self._meetings: dict[str, dict] = {}
+        self._seat_holds: dict[str, SeatHold] = {}
+        self._seat_sequence = 0
+
+    def run(
+        self,
+        meeting_id: str,
+        inputs: Sequence[float],
+        seats: Sequence[int],
+        aggregate: AxisAggregator,
+        noise: Mapping[str, float] | None = None,
+        now: float = 0.0,
+    ) -> ForwardResult:
+        if not meeting_id:
+            raise ContractError("a native meeting requires an id")
+        state = self._meetings.get(meeting_id)
+        if state is None:
+            state = {"status": "open", "selected": set(), "waiting": set(), "runs": 0}
+            self._meetings[meeting_id] = state
+            self.pool.events.emit("meeting_started", now, meeting_id=meeting_id)
+        elif state["status"] != "open":
+            raise ContractError(f"meeting is not open: {meeting_id}")
+        self.pool.events.emit("native_forward_started", now, meeting_id=meeting_id)
+        try:
+            result = self.engine.forward(
+                self.hierarchy,
+                self.bindings,
+                self.pool.library,
+                inputs,
+                seats,
+                aggregate,
+                noise,
+                pool=self.pool,
+                meeting_id=meeting_id,
+                now=now,
+            )
+        except Exception:
+            self.pool.release_meeting(meeting_id, now)
+            state["status"] = "failed"
+            self.pool.events.emit("meeting_failed", now, meeting_id=meeting_id)
+            raise
+        state["selected"].update(item.name for item in result.selected)
+        state["runs"] += 1
+        self.pool.events.emit(
+            "native_forward_completed",
+            now,
+            meeting_id=meeting_id,
+            selected_experts=len(result.selected),
+            knowledge_uses=len(result.knowledge_usage),
+            output=list(result.output),
+        )
+        return result
+
+    def end_meeting(self, meeting_id: str, now: float) -> None:
+        state = self._meetings.get(meeting_id)
+        if state is None or state["status"] != "open":
+            raise ContractError(f"cannot end unknown or closed meeting: {meeting_id}")
+        self.pool.release_meeting(meeting_id, now)
+        state["status"] = "completed"
+        self.pool.events.emit("meeting_completed", now, meeting_id=meeting_id)
+
+    def wait_external(self, meeting_id: str, expert_name: str, now: float) -> None:
+        state = self._require_selected(meeting_id, expert_name)
+        self.pool.release_expert(meeting_id, expert_name, now)
+        state["waiting"].add(expert_name)
+        self.pool.events.emit(
+            "expert_waiting_external", now, meeting_id=meeting_id, expert_name=expert_name
+        )
+
+    def resume_external(self, meeting_id: str, expert_name: str, now: float) -> None:
+        state = self._require_selected(meeting_id, expert_name)
+        state["waiting"].discard(expert_name)
+        self.pool.events.emit(
+            "expert_resumed_external", now, meeting_id=meeting_id, expert_name=expert_name
+        )
+
+    def leave_with_seat(
+        self,
+        meeting_id: str,
+        expert_name: str,
+        summary: str,
+        evidence: str,
+        status: str,
+        supersedes: str | None,
+        pinned_addresses: Sequence[KnowledgeAddress],
+        seat_ttl: float,
+        now: float,
+    ) -> SeatHold:
+        state = self._require_selected(meeting_id, expert_name)
+        if not summary or not evidence or not status:
+            raise ContractError("seat holds require summary, evidence, and status")
+        self.pool.assert_releasable(meeting_id, expert_name)
+        pinned = tuple(sorted(set(pinned_addresses)))
+        self._seat_sequence += 1
+        seat_id = f"seat-{self._seat_sequence}"
+        if pinned:
+            self.pool.pin(seat_id, pinned, seat_ttl, now)
+        self.pool.release_expert(meeting_id, expert_name, now)
+        state["waiting"].discard(expert_name)
+        hold = SeatHold(
+            seat_id=seat_id,
+            meeting_id=meeting_id,
+            expert_name=expert_name,
+            summary=summary,
+            evidence=evidence,
+            status=status,
+            supersedes=supersedes,
+            pinned_addresses=pinned,
+            expires_at=float(now + seat_ttl),
+        )
+        self._seat_holds[seat_id] = hold
+        self.pool.events.emit(
+            "expert_left_with_seat",
+            now,
+            meeting_id=meeting_id,
+            expert_name=expert_name,
+            seat_id=seat_id,
+            status=status,
+            supersedes=supersedes,
+            pinned_addresses=[address.key for address in pinned],
+            expires_at=hold.expires_at,
+        )
+        return hold
+
+    def recall_seat(self, seat_id: str, now: float) -> SeatHold:
+        try:
+            hold = self._seat_holds[seat_id]
+        except KeyError as exc:
+            raise ContractError(f"unknown seat hold: {seat_id}") from exc
+        if now >= hold.expires_at:
+            raise ContractError(f"seat hold has expired: {seat_id}")
+        self.pool.events.emit(
+            "seat_recalled",
+            now,
+            seat_id=seat_id,
+            status=hold.status,
+            supersedes=hold.supersedes,
+        )
+        return hold
+
+    def _require_selected(self, meeting_id: str, expert_name: str) -> dict:
+        state = self._meetings.get(meeting_id)
+        if state is None or state["status"] != "open":
+            raise ContractError(f"meeting is not open: {meeting_id}")
+        if expert_name not in state["selected"]:
+            raise ContractError(f"expert was not selected in this meeting: {expert_name}")
+        return state
+
+    def meeting_snapshot(self) -> dict[str, dict]:
+        return {
+            meeting_id: {
+                "status": state["status"],
+                "selected": sorted(state["selected"]),
+                "waiting_external": sorted(state["waiting"]),
+                "runs": state["runs"],
+            }
+            for meeting_id, state in sorted(self._meetings.items())
+        }

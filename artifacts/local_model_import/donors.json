@@ -1,0 +1,423 @@
+{
+  "schema": "dihong.local-donors.v1",
+  "donors": {
+    "qwen3vl_2b": {
+      "donor_ref": "local:qwen3vl_2b@header-63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c",
+      "path": "F:\\AI\\XS\\models\\LLM\\Qwen-VL\\Qwen3-VL-2B-Instruct\\model.safetensors",
+      "format": "safetensors",
+      "file_size": 4255140312,
+      "header_sha256": "63045f2da4513abea1500a2558c1baa2c6ee3d6857ff2ffa74462c1cc868dc8c",
+      "tensor_count": 625,
+      "capabilities": [
+        "language.generation",
+        "language.encoding",
+        "vision.understanding",
+        "multimodal.grounded_qa",
+        "document.structure"
+      ],
+      "selected_tensors": [
+        {
+          "name": "model.language_model.embed_tokens.weight",
+          "shape": [
+            151936,
+            2048
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            0,
+            622329856
+          ],
+          "parameter_count": 311164928,
+          "byte_size": 622329856
+        },
+        {
+          "name": "model.language_model.layers.0.input_layernorm.weight",
+          "shape": [
+            2048
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            622329856,
+            622333952
+          ],
+          "parameter_count": 2048,
+          "byte_size": 4096
+        },
+        {
+          "name": "model.language_model.layers.0.self_attn.k_norm.weight",
+          "shape": [
+            128
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            697835520,
+            697835776
+          ],
+          "parameter_count": 128,
+          "byte_size": 256
+        },
+        {
+          "name": "model.language_model.layers.0.self_attn.k_proj.weight",
+          "shape": [
+            1024,
+            2048
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            697835776,
+            702030080
+          ],
+          "parameter_count": 2097152,
+          "byte_size": 4194304
+        },
+        {
+          "name": "model.language_model.layers.0.self_attn.q_proj.weight",
+          "shape": [
+            2048,
+            2048
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            710418944,
+            718807552
+          ],
+          "parameter_count": 4194304,
+          "byte_size": 8388608
+        },
+        {
+          "name": "model.language_model.layers.0.mlp.gate_proj.weight",
+          "shape": [
+            6144,
+            2048
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            647499776,
+            672665600
+          ],
+          "parameter_count": 12582912,
+          "byte_size": 25165824
+        }
+      ],
+      "full_file_sha256": null,
+      "integrity_scope": "header and explicitly selected payload bytes; whole file not hashed"
+    },
+    "florence2_large": {
+      "donor_ref": "local:florence2_large@header-35372e92c790452a1e075bf6686188394979bb02f4d9801b01391f04bd6faa8f",
+      "path": "F:\\AI\\XS\\models\\LLM\\Florence-2-large-ft\\model.safetensors",
+      "format": "safetensors",
+      "file_size": 1540980506,
+      "header_sha256": "35372e92c790452a1e075bf6686188394979bb02f4d9801b01391f04bd6faa8f",
+      "tensor_count": 918,
+      "capabilities": [
+        "vision.understanding",
+        "document.structure"
+      ],
+      "selected_tensors": [
+        {
+          "name": "image_projection",
+          "shape": [
+            2048,
+            1024
+          ],
+          "dtype": "F16",
+          "data_offsets": [
+            208896,
+            4403200
+          ],
+          "parameter_count": 2097152,
+          "byte_size": 4194304
+        },
+        {
+          "name": "image_pos_embed.column_embeddings.weight",
+          "shape": [
+            50,
+            1024
+          ],
+          "dtype": "F16",
+          "data_offsets": [
+            0,
+            102400
+          ],
+          "parameter_count": 51200,
+          "byte_size": 102400
+        },
+        {
+          "name": "image_pos_embed.row_embeddings.weight",
+          "shape": [
+            50,
+            1024
+          ],
+          "dtype": "F16",
+          "data_offsets": [
+            102400,
+            204800
+          ],
+          "parameter_count": 51200,
+          "byte_size": 102400
+        }
+      ],
+      "full_file_sha256": null,
+      "integrity_scope": "header and explicitly selected payload bytes; whole file not hashed"
+    },
+    "ace_step": {
+      "donor_ref": "local:ace_step@header-0fe5825273945e176cbb0658e0c7cce597ee3fa6ee373fa8d272024406c2129e",
+      "path": "F:\\AI\\XS\\models\\diffusion_models\\ace_step\\ace_step_transformer.safetensors",
+      "format": "safetensors",
+      "file_size": 6611422728,
+      "header_sha256": "0fe5825273945e176cbb0658e0c7cce597ee3fa6ee373fa8d272024406c2129e",
+      "tensor_count": 874,
+      "capabilities": [
+        "music.generation"
+      ],
+      "selected_tensors": [
+        {
+          "name": "lyric_embs.weight",
+          "shape": [
+            6693,
+            1024
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            4603136,
+            18310400
+          ],
+          "parameter_count": 6853632,
+          "byte_size": 13707264
+        },
+        {
+          "name": "genre_embedder.weight",
+          "shape": [
+            2560,
+            768
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            670976,
+            4603136
+          ],
+          "parameter_count": 1966080,
+          "byte_size": 3932160
+        },
+        {
+          "name": "final_layer.linear.weight",
+          "shape": [
+            128,
+            2560
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            256,
+            655616
+          ],
+          "parameter_count": 327680,
+          "byte_size": 655360
+        }
+      ],
+      "full_file_sha256": null,
+      "integrity_scope": "header and explicitly selected payload bytes; whole file not hashed"
+    },
+    "wan21_t2v_1_3b": {
+      "donor_ref": "local:wan21_t2v_1_3b@header-c3cf8765a4125d4039c70ecf08d0e6e0534cf4f507f9b2879109a1ccd1a3817e",
+      "path": "F:\\AI\\XS\\models\\diffusion_models\\wan2.1\\Wan2_1-T2V-1_3B_fp8_e4m3fn.safetensors",
+      "format": "safetensors",
+      "file_size": 1474162024,
+      "header_sha256": "c3cf8765a4125d4039c70ecf08d0e6e0534cf4f507f9b2879109a1ccd1a3817e",
+      "tensor_count": 825,
+      "capabilities": [
+        "video.generation"
+      ],
+      "selected_tensors": [
+        {
+          "name": "blocks.0.cross_attn.k.weight",
+          "shape": [
+            1536,
+            1536
+          ],
+          "dtype": "F8_E4M3",
+          "data_offsets": [
+            73445632,
+            75804928
+          ],
+          "parameter_count": 2359296,
+          "byte_size": 2359296
+        },
+        {
+          "name": "blocks.0.cross_attn.q.weight",
+          "shape": [
+            1536,
+            1536
+          ],
+          "dtype": "F8_E4M3",
+          "data_offsets": [
+            78164224,
+            80523520
+          ],
+          "parameter_count": 2359296,
+          "byte_size": 2359296
+        }
+      ],
+      "full_file_sha256": null,
+      "integrity_scope": "header and explicitly selected payload bytes; whole file not hashed"
+    },
+    "qwen_image_2_1": {
+      "donor_ref": "local:qwen_image_2_1@header-36fd634993e4fc133153e552652b3726d88a668300c84be95bc1822c242eb9c2",
+      "path": "F:\\AI\\XS\\models\\diffusion_models\\qwen_image_2.1_bf16.safetensors",
+      "format": "safetensors",
+      "file_size": 14230280616,
+      "header_sha256": "36fd634993e4fc133153e552652b3726d88a668300c84be95bc1822c242eb9c2",
+      "tensor_count": 265,
+      "capabilities": [
+        "image.generation",
+        "generation.control"
+      ],
+      "selected_tensors": [
+        {
+          "name": "img_in.weight",
+          "shape": [
+            4096,
+            64
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            0,
+            524288
+          ],
+          "parameter_count": 262144,
+          "byte_size": 524288
+        },
+        {
+          "name": "time_text_embed.timestep_embedder.linear_1.weight",
+          "shape": [
+            4096,
+            256
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            168820736,
+            170917888
+          ],
+          "parameter_count": 1048576,
+          "byte_size": 2097152
+        },
+        {
+          "name": "proj_out.weight",
+          "shape": [
+            64,
+            4096
+          ],
+          "dtype": "BF16",
+          "data_offsets": [
+            168296448,
+            168820736
+          ],
+          "parameter_count": 262144,
+          "byte_size": 524288
+        }
+      ],
+      "full_file_sha256": null,
+      "integrity_scope": "header and explicitly selected payload bytes; whole file not hashed"
+    },
+    "hunyuan_3d_2_1": {
+      "donor_ref": "local:hunyuan_3d_2_1@header-846af40eff0257a56b6648c5b3f266a104c6b5ed45bc7657148905d9038751cc",
+      "path": "F:\\AI\\XS\\models\\checkpoints\\hunyuan_3d_v2.1.safetensors",
+      "format": "safetensors",
+      "file_size": 7365943290,
+      "header_sha256": "846af40eff0257a56b6648c5b3f266a104c6b5ed45bc7657148905d9038751cc",
+      "tensor_count": 1601,
+      "capabilities": [
+        "3d.generation"
+      ],
+      "selected_tensors": [
+        {
+          "name": "conditioner.main_image_encoder.model.embeddings.position_embeddings",
+          "shape": [
+            1,
+            1370,
+            1024
+          ],
+          "dtype": "F16",
+          "data_offsets": [
+            1210368,
+            4016128
+          ],
+          "parameter_count": 1402880,
+          "byte_size": 2805760
+        }
+      ],
+      "full_file_sha256": null,
+      "integrity_scope": "header and explicitly selected payload bytes; whole file not hashed"
+    },
+    "paraformer_asr": {
+      "donor_ref": "local:paraformer_asr@file-present",
+      "path": "F:\\AI\\XS\\models\\LLM\\paraformer\\sherpa-onnx-paraformer-zh-2023-09-14\\model.int8.onnx",
+      "format": "onnx",
+      "file_size": 243371218,
+      "capabilities": [
+        "speech.recognition"
+      ],
+      "integrity_scope": "file presence and size only; tensor header not parsed"
+    },
+    "whisper_small": {
+      "donor_ref": "local:whisper_small@file-present",
+      "path": "F:\\AI\\XS\\models\\LLM\\whisper\\ggml-small.bin",
+      "format": "bin",
+      "file_size": 487601967,
+      "capabilities": [
+        "speech.recognition"
+      ],
+      "integrity_scope": "file presence and size only; tensor header not parsed"
+    },
+    "gpt_sovits": {
+      "donor_ref": "local:gpt_sovits@file-present",
+      "path": "E:\\AI\\GSVI_v2\\GPT_SoVITS\\pretrained_models\\gsv-v2final-pretrained\\s2G2333k.pth",
+      "format": "pth",
+      "file_size": 106035259,
+      "capabilities": [
+        "speech.synthesis"
+      ],
+      "integrity_scope": "file presence and size only; tensor header not parsed"
+    },
+    "grounding_dino": {
+      "donor_ref": "local:grounding_dino@file-present",
+      "path": "F:\\AI\\XS\\models\\grounding-dino\\groundingdino_swinb_cogcoor.pth",
+      "format": "pth",
+      "file_size": 938057991,
+      "capabilities": [
+        "vision.detection",
+        "document.structure"
+      ],
+      "integrity_scope": "file presence and size only; tensor header not parsed"
+    },
+    "sam_hq": {
+      "donor_ref": "local:sam_hq@file-present",
+      "path": "F:\\AI\\XS\\models\\sams\\sam_hq_vit_b.pth",
+      "format": "pth",
+      "file_size": 379335069,
+      "capabilities": [
+        "vision.segmentation"
+      ],
+      "integrity_scope": "file presence and size only; tensor header not parsed"
+    },
+    "depth_anything": {
+      "donor_ref": "local:depth_anything@file-present",
+      "path": "F:\\AI\\XS\\models\\depth\\depth-anything-v2-small\\model.onnx",
+      "format": "onnx",
+      "file_size": 99060839,
+      "capabilities": [
+        "vision.depth"
+      ],
+      "integrity_scope": "file presence and size only; tensor header not parsed"
+    },
+    "real_esrgan": {
+      "donor_ref": "local:real_esrgan@file-present",
+      "path": "F:\\AI\\XS\\models\\upscale_models\\RealESRGAN_x4plus.pth",
+      "format": "pth",
+      "file_size": 67040989,
+      "capabilities": [
+        "image.restoration"
+      ],
+      "integrity_scope": "file presence and size only; tensor header not parsed"
+    }
+  }
+}

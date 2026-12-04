@@ -1,0 +1,18 @@
+test_binding_is_one_to_many_cross_branch_and_shared_by_reference (test_native.NativeContractTests.test_binding_is_one_to_many_cross_branch_and_shared_by_reference) ... ok
+test_generic_ffn_operator_runs_without_expert_specific_code (test_native.NativeContractTests.test_generic_ffn_operator_runs_without_expert_specific_code) ... ok
+test_global_softmax_weighted_residual_and_real_knowledge_participation (test_native.NativeContractTests.test_global_softmax_weighted_residual_and_real_knowledge_participation) ... ok
+test_growth_copy_is_separate_offline_action (test_native.NativeContractTests.test_growth_copy_is_separate_offline_action) ... ok
+test_hierarchy_has_unique_names_and_complete_seven_levels (test_native.NativeContractTests.test_hierarchy_has_unique_names_and_complete_seven_levels) ... ok
+test_insufficient_candidates_do_not_trigger_online_growth (test_native.NativeContractTests.test_insufficient_candidates_do_not_trigger_online_growth) ... ok
+test_knowledge_entry_has_only_address_what_and_parameters (test_native.NativeContractTests.test_knowledge_entry_has_only_address_what_and_parameters) ... ok
+test_knowledge_requires_full_address_parents_and_four_admissions (test_native.NativeContractTests.test_knowledge_requires_full_address_parents_and_four_admissions) ... ok
+test_missing_binding_and_extreme_activation_are_safe (test_native.NativeContractTests.test_missing_binding_and_extreme_activation_are_safe) ... ok
+test_parameter_limits_are_caps_not_allocation_targets (test_native.NativeContractTests.test_parameter_limits_are_caps_not_allocation_targets) ... ok
+test_public_demo_writes_verifiable_native_result (test_native.NativeContractTests.test_public_demo_writes_verifiable_native_result) ... ok
+test_replacement_is_explicit_and_leaves_no_revision_fields (test_native.NativeContractTests.test_replacement_is_explicit_and_leaves_no_revision_fields) ... ok
+test_router_stays_inside_selected_parents_and_noise_can_flip_next_segment (test_native.NativeContractTests.test_router_stays_inside_selected_parents_and_noise_can_flip_next_segment) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.006s
+
+OK
